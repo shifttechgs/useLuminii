@@ -84,7 +84,7 @@ class DemoBookingEmailTest extends TestCase
             ])
             ->assertOk()
             ->assertSee('lp-cta__card is-done', false)      // form swapped for the panel
-            ->assertSeeText('Thanks, Amina. Your demo request is in.')
+            ->assertSeeText("Thanks, Amina. You're on your way.", false)
             ->assertSeeText('amina@example.com')
             ->assertSeeText('What happens next');
     }
