@@ -6,6 +6,9 @@
     asks for an email and creates a CRM lead (route personal.early-access).
     Any [data-builder="quote|invoice"] link on the page scrolls here and switches the type.
 --}}
+@push('head-styles')
+<link rel="stylesheet" href="{{ asset('css/qb.css') }}?v={{ filemtime(public_path('css/qb.css')) }}">
+@endpush
 @php
     $qbCurrencies = ['USD','EUR','GBP','ZAR','AUD','CAD','NZD','INR','NGN','KES','GHS','AED','SGD','JPY','CHF','SEK','NOK','DKK','PLN','BRL','MXN',
                      'CNY','HKD','MYR','PHP','THB','IDR','SAR','QAR','EGP','MAD','TZS','UGX','ZMW','BWP','NAD','MUR','TRY','ILS','CZK','HUF','RON'];

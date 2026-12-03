@@ -10,12 +10,12 @@
         ['Get found', 'A website, Google reviews and WhatsApp that bring work to you.', url('/') . '#features'],
         ['Win the job', 'Reply first on WhatsApp and send a quote in two minutes.', url('/') . '#features'],
         ['Get paid', 'Invoice in one tap, online payments and polite auto-reminders.', url('/') . '#features'],
-        ['Stay sorted', 'Expenses and SARS-ready reports, handled as you go.', url('/') . '#features'],
+        ['Stay sorted', 'Expenses and reports, handled as you go.', url('/') . '#features'],
     ] : [
         ['Get noticed', 'A lead form, shareable link and QR code that catch every enquiry.', route('features')],
         ['Win jobs', 'A CRM and quotes that land before competitors reply.', route('features')],
         ['Work smarter', 'Scheduling, team management and client updates in one flow.', route('features')],
-        ['Boost profits', 'Invoicing, expense tracking and SARS-ready compliance.', route('features')],
+        ['Boost profits', 'Invoicing, expense tracking and reports in one place.', route('features')],
     ];
     // Product menu (business): features grouped by what they help you do, each linking to
     // its section on the features page. Only what the product does today.
