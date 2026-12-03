@@ -28,10 +28,14 @@ class SitemapController extends Controller
 
     public function index()
     {
+        $pages = self::PAGES;
+        foreach (array_keys(\App\Support\Industries::all()) as $slug) {
+            $pages[] = ['path' => '/industries/' . $slug, 'views' => ['industries/show'], 'changefreq' => 'monthly', 'priority' => '0.7'];
+        }
         $xml = '<?xml version="1.0" encoding="UTF-8"?>';
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 
-        foreach (self::PAGES as $page) {
+        foreach ($pages as $page) {
             $xml .= '<url>';
             $xml .= '<loc>' . htmlspecialchars(url($page['path'])) . '</loc>';
             $xml .= '<lastmod>' . $this->lastModified($page['views']) . '</lastmod>';

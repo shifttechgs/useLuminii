@@ -6945,7 +6945,7 @@ body .lp-page__visual-title { font-weight: 400; letter-spacing: -0.02em; }
 .lp .lp-compare__table td i,
 .lp .lp-sol-swap__after i { color: var(--ink); }
 .lp .lp-rates__plan--business .lp-rates__features li > i { color: #fff; }
-.lp-hdr .lp-talk__row i { color: var(--ink); }
+.lp-hdr .lp-talk__row i { color: #fff; } /* the panel is navy */
 
 /* compare table: the picked column is a neutral tint */
 .lp .lp-compare__table td.is-pick { background: var(--bg-tint); }
@@ -7263,3 +7263,32 @@ button.lp-demo__slot:hover { border-color: var(--ink); }
 .lp-ab-measures .lp-ft-hub__list { row-gap: 48px; }
 .lp-legal p { margin-bottom: 16px; }
 .lp-legal h2:not(:first-child) { margin-top: 48px; }
+/* industry pages: win over the shared .lp-ft-hub / .lp-ab-more rules */
+.lp-ft-hub .lp-ft-hub__list.lp-ind-fits { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 40px; }
+.lp-ft-hub p.lp-ind-note { display: flex; align-items: flex-start; gap: 10px; max-width: 46em; margin: clamp(40px, 5vw, 64px) 0 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.72); font-size: 15px; line-height: 1.6; }
+.lp-ab-more.lp-ind-others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; border-top: 0; }
+@media (max-width: 1100px) { .lp-ft-hub .lp-ft-hub__list.lp-ind-fits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .lp-ab-more.lp-ind-others { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .lp-ft-hub .lp-ft-hub__list.lp-ind-fits { grid-template-columns: minmax(0, 1fr); } }
+.lp-fh--features .lp-ft-index { width: 100%; margin-top: 0; }
+@media (max-width: 900px) { .lp-fh--features .lp-ft-index { padding-left: 20px; padding-right: 20px; scroll-padding-left: 20px; } }
+
+/* =====================================================================
+   PRODUCT MENU (business): four groups of features, each item an icon,
+   a name and one line; a strip of links underneath.
+   ===================================================================== */
+.lp-menu--product { display: block; }
+.lp-px { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 20px; padding: 8px 6px 4px; }
+.lp-px__label { margin: 0 0 6px; padding: 0 10px; color: #5B6B80; font-family: var(--font-mono); font-size: 12.5px; }
+.lp-px ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.lp-px__item { display: flex; align-items: flex-start; gap: 12px; padding: 10px; border-radius: var(--r-card); color: var(--ink); text-decoration: none; transition: background .15s ease; }
+.lp-px__item:hover, .lp-px__item:focus-visible { background: var(--bg-tint); }
+.lp-px__item:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.lp-px__item > i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-card); background: var(--bg-tint); color: var(--ink); font-size: 17px; transition: background .15s ease, color .15s ease; }
+.lp-px__item:hover > i { background: var(--ink); color: #fff; }
+.lp-px__title { display: block; font-size: 15px; letter-spacing: -.01em; }
+.lp-px__desc { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.lp-px__foot { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 10px 0 0; padding: 14px 16px 4px; border-top: 1px solid var(--border); }
+.lp-px__foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; transition: gap .2s ease; }
+.lp-px__foot a:hover { gap: 10px; }
+.lp-macc__link--sub i { margin-right: 4px; color: var(--muted); }

@@ -17,22 +17,47 @@
         ['Work smarter', 'Scheduling, team management and client updates in one flow.', route('features')],
         ['Boost profits', 'Invoicing, expense tracking and SARS-ready compliance.', route('features')],
     ];
+    // Product menu (business): features grouped by what they help you do, each linking to
+    // its section on the features page. Only what the product does today.
+    $ft = route('features');
+    $productGroups = [
+        ['Win the work', [
+            ['ph-chat-circle-text', 'Lead management', 'Every lead on one list, with a next step', $ft . '#enquiries'],
+            ['ph-kanban', 'Sales pipeline', 'Drag leads from new to converted', $ft . '#extras'],
+            ['ph-file-text', 'Quoting', 'Built from your prices, accepted online', $ft . '#quotes'],
+        ]],
+        ['Run the jobs', [
+            ['ph-calendar-check', 'Job scheduling', 'Book the work, see the week', $ft . '#jobs'],
+            ['ph-address-book', 'Client management', 'History and notes on every client', $ft . '#clients'],
+            ['ph-users-three', 'Team management', 'Add your people, assign the work', $ft . '#extras'],
+        ]],
+        ['Get paid', [
+            ['ph-receipt', 'Invoicing', 'Straight from the job, in a click', $ft . '#invoices'],
+            ['ph-credit-card', 'Online payments', 'Clients pay by card', $ft . '#invoices'],
+            ['ph-wallet', 'Expense tracking', 'Logged with the slip', $ft . '#expenses'],
+        ]],
+        ['Stay on top', [
+            ['ph-chart-line-up', 'Reporting', 'What came in, what went out', $ft . '#reports'],
+            ['ph-bell', 'Notifications', 'Payments and accepted quotes, as they happen', $ft . '#extras'],
+            ['ph-device-mobile', 'Client hub', 'Clients accept and pay from their phone', $ft . '#client-hub'],
+        ]],
+    ];
     $platformSide = [
         ['Lead capture', 'Every enquiry lands in your CRM.', url('/') . '#features'],
         ['WhatsApp leads', 'Capture and quote in the chat.', url('/') . '#features'],
         ['Client Hub', 'Clients approve quotes and pay online.', url('/') . '#features'],
     ];
 
-    // Industries we serve: shown in the Solutions menu and the footer (no per-industry pages yet, so plain text)
-    $industries = ['Salons & spas', 'Home services & trades', 'Estate agents', 'Solar installers', 'Fitness & studios', 'Dentists & clinics', 'Med spas', 'Chiropractors', 'Auto dealers'];
+    // Industries we serve: each has a page (App\Support\Industries), linked from the Solutions menu and the footer
+    $industries = \App\Support\Industries::all();
 
     $menus = [
-        'platform' => 'Platform',
+        'platform' => $isPersonal ? 'Platform' : 'Product',
         'solutions' => 'Solutions',
         'company' => 'Company',
     ];
 @endphp
-<header class="lp-hdr{{ request()->routeIs('home', 'personal', 'pricing', 'features', 'about', 'contact.page', 'case-studies', 'security', 'privacy-policy', 'terms', 'solutions.business-operating-system') ? ' lp-hdr--light' : '' }}{{ $isPersonal ? ' lp-hdr--switch-only' : '' }}" id="lp-nav" data-audience="{{ $aud }}">
+<header class="lp-hdr{{ request()->routeIs('home', 'personal', 'pricing', 'features', 'about', 'industries.show', 'contact.page', 'case-studies', 'security', 'privacy-policy', 'terms', 'solutions.business-operating-system') ? ' lp-hdr--light' : '' }}{{ $isPersonal ? ' lp-hdr--switch-only' : '' }}" id="lp-nav" data-audience="{{ $aud }}">
     {{-- Audience switch, Stitch-style: small pill above the bar, hides on scroll --}}
     <div class="lp-hdr__aud-row">
         @if($isPersonal)
@@ -81,7 +106,32 @@
                 <div class="lp-hdr__panel-clip">
                     <div class="lp-hdr__panel-inner">
 
-                        {{-- PLATFORM: numbered index of the four stages, what is included, and one quiet panel --}}
+                        {{-- PRODUCT (business): four groups of features with icons, and a strip of links --}}
+                        @unless($isPersonal)
+                        <div class="lp-menu lp-menu--product" id="lp-menu-platform" data-menu-panel="platform" hidden>
+                            <div class="lp-px">
+                                @foreach($productGroups as [$group, $items])
+                                <div class="lp-px__col">
+                                    <p class="lp-px__label">{{ $group }}</p>
+                                    <ul>
+                                        @foreach($items as [$icon, $title, $desc, $href])
+                                        <li><a href="{{ $href }}" class="lp-px__item">
+                                            <i class="ph {{ $icon }}" aria-hidden="true"></i>
+                                            <span><span class="lp-px__title">{{ $title }}</span><span class="lp-px__desc">{{ $desc }}</span></span>
+                                        </a></li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                                @endforeach
+                            </div>
+                            <div class="lp-px__foot">
+                                <a href="{{ route('features') }}">See all features <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                                <a href="{{ route('solutions.business-operating-system') }}#demo">Try the live demo <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                                <a href="{{ route('pricing') }}">Pricing <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                        @else
+                        {{-- PLATFORM (personal): numbered index of the four stages, what is included, and one quiet panel --}}
                         <div class="lp-menu lp-menu--platform" id="lp-menu-platform" data-menu-panel="platform" hidden>
                             <ol class="lp-mx">
                                 @foreach($platformTiles as $i => [$title, $desc, $href])
@@ -106,6 +156,7 @@
                                 <span class="lp-mx-panel__link">See how it works <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
                             </a>
                         </div>
+                        @endunless
 
                         {{-- SOLUTIONS: two flat panels and a plain list of trades --}}
                         <div class="lp-menu lp-menu--solutions" id="lp-menu-solutions" data-menu-panel="solutions" hidden>
@@ -124,7 +175,7 @@
                             <div class="lp-mx-side">
                                 <p class="lp-mx-side__label">Industries</p>
                                 <ul class="lp-mx-industries">
-                                    @foreach($industries as $industry)<li>{{ $industry }}</li>@endforeach
+                                    @foreach($industries as $indSlug => $ind)<li><a href="{{ route('industries.show', $indSlug) }}">{{ $ind['name'] }}</a></li>@endforeach
                                 </ul>
                                 <a href="{{ route('case-studies') }}" class="lp-mx-side__more">Read case studies <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
                             </div>
@@ -163,17 +214,26 @@
                         {{-- MOBILE (all menus in one accordion) --}}
                         <div class="lp-menu lp-menu--mobile" id="lp-menu-mobile" data-menu-panel="mobile" hidden>
                             <details class="lp-macc">
-                                <summary>Platform <i class="ph ph-caret-down" aria-hidden="true"></i></summary>
+                                <summary>{{ $isPersonal ? 'Platform' : 'Product' }} <i class="ph ph-caret-down" aria-hidden="true"></i></summary>
+                                @if($isPersonal)
                                 @foreach($platformTiles as [$title, $desc, $href])
                                     <a href="{{ $href }}" class="lp-macc__link">{{ $title }}</a>
                                 @endforeach
+                                @else
+                                @foreach($productGroups as [$group, $items])
+                                    <p class="lp-macc__note">{{ $group }}</p>
+                                    @foreach($items as [$icon, $title, $desc, $href])<a href="{{ $href }}" class="lp-macc__link lp-macc__link--sub"><i class="ph {{ $icon }}" aria-hidden="true"></i> {{ $title }}</a>@endforeach
+                                @endforeach
+                                <a href="{{ route('features') }}" class="lp-macc__link">See all features</a>
+                                @endif
                             </details>
                             <details class="lp-macc">
                                 <summary>Solutions <i class="ph ph-caret-down" aria-hidden="true"></i></summary>
                                 <a href="{{ route('solutions.business-operating-system') }}" class="lp-macc__link">Service businesses</a>
                                 <a href="{{ route('personal') }}" class="lp-macc__link">Solo operators</a>
                                 <a href="{{ route('case-studies') }}" class="lp-macc__link">Case studies</a>
-                                <p class="lp-macc__note">Industries: {{ implode(', ', $industries) }}</p>
+                                <p class="lp-macc__note">Industries</p>
+                                @foreach($industries as $indSlug => $ind)<a href="{{ route('industries.show', $indSlug) }}" class="lp-macc__link lp-macc__link--sub">{{ $ind['name'] }}</a>@endforeach
                             </details>
                             <details class="lp-macc">
                                 <summary>Company <i class="ph ph-caret-down" aria-hidden="true"></i></summary>
