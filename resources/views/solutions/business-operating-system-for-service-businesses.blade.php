@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Business Operating System for Service Businesses')
-@section('description', 'useLuminii connects enquiries, quotes, jobs, invoices and expenses for service businesses, so no job gets lost between WhatsApp, a notebook and a spreadsheet. No setup fee.')
+@section('description', 'useLuminii connects enquiries, quotes, jobs, invoices and expenses, so no job gets lost between WhatsApp, a notebook and a spreadsheet.')
 @section('keywords', 'business operating system for service businesses, service business software, service business CRM, business management system for service companies, job management software South Africa')
 @section('og_title', 'A Business Operating System for Service Businesses')
 @section('og_description', 'One record from the first enquiry to the paid invoice. Built for service businesses in South Africa.')

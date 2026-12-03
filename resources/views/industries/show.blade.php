@@ -2,7 +2,7 @@
 
 {{-- One template for every industry page; the copy lives in App\Support\Industries. --}}
 @section('title', $industry['name'] . ' software | useLuminii')
-@section('description', $industry['sub'])
+@section('description', $industry['meta'] ?? $industry['sub'])
 @section('og_title', 'useLuminii for ' . $industry['name'])
 @section('og_description', $industry['sub'])
 

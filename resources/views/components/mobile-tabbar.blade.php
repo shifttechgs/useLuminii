@@ -127,25 +127,10 @@
             var open = hdr.classList.contains('is-open') && burger && burger.getAttribute('aria-expanded') === 'true';
             nav.classList.toggle('is-menu-open', open);
             menuTab.setAttribute('aria-expanded', String(open));
-            if (open) { nav.classList.remove('is-tucked'); select(menuTab); }
+            if (open) select(menuTab);
             else if (menuTab.classList.contains('is-active')) { if (active) select(active); else { menuTab.classList.remove('is-active'); place(null); } }
         }).observe(hdr, { attributes: true, attributeFilter: ['class'] });
     }
-
-    // ---- tuck away while reading down, come back on the way up or at the end of the page
-    var lastY = window.scrollY, ticking = false;
-    function onScroll() {
-        var y = window.scrollY, dy = y - lastY;
-        var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
-        if (nav.classList.contains('is-menu-open') || atEnd || y < 120) nav.classList.remove('is-tucked');
-        else if (dy > 6) nav.classList.add('is-tucked');
-        else if (dy < -6) nav.classList.remove('is-tucked');
-        if (Math.abs(dy) > 6) lastY = y;
-        ticking = false;
-    }
-    window.addEventListener('scroll', function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-    }, { passive: true });
 
     // ---- out of the way while the keyboard is up
     document.addEventListener('focusin', function (e) {

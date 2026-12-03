@@ -142,7 +142,7 @@
                         @if($m['screen'])
                             @include('components.partials.platform-screen', ['key' => $m['screen'], 'view' => ['title' => $m['label'], 'icon' => $m['icon']]])
                         @elseif($m['id'] === 'expenses')
-                            <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Expenses</h4><span>TN Plumbing</span></div>
+                            <div class="lp-pf-screen__head"><p class="lp-pf-screen__h"><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Expenses</p><span>TN Plumbing</span></div>
                             <table class="lp-pf-table">
                                 <caption class="lp-pf-sr">Illustrative expense records</caption>
                                 <thead><tr><th>Vendor</th><th>Category</th><th>Amount</th></tr></thead>
@@ -154,7 +154,7 @@
                             </table>
                             <p class="lp-pf-note"><i class="ph ph-paperclip" aria-hidden="true"></i><span>Vendor, category and the slip together. <strong>Ready for month end.</strong></span></p>
                         @elseif($m['id'] === 'stock')
-                            <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Stock</h4><span>TN Plumbing</span></div>
+                            <div class="lp-pf-screen__head"><p class="lp-pf-screen__h"><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Stock</p><span>TN Plumbing</span></div>
                             <table class="lp-pf-table">
                                 <caption class="lp-pf-sr">Illustrative stock items</caption>
                                 <thead><tr><th>Item</th><th>On hand</th><th>Next action</th></tr></thead>
@@ -166,7 +166,7 @@
                             </table>
                             <p class="lp-pf-note"><i class="ph ph-check-circle" aria-hidden="true"></i><span>Job JOB-4F21 completed: 6 m copper pipe and 4 elbows <strong>taken off stock.</strong></span></p>
                         @else
-                            <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Reports</h4><span>This month</span></div>
+                            <div class="lp-pf-screen__head"><p class="lp-pf-screen__h"><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Reports</p><span>This month</span></div>
                             <dl class="lp-ft-stats">
                                 <div><dt>Invoiced</dt><dd>R48,600</dd></div>
                                 <div><dt>Paid</dt><dd>R39,250</dd></div>

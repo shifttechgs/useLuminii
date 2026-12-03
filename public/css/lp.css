@@ -4438,8 +4438,8 @@ body .lp-page__visual-title { font-weight: 400; letter-spacing: -0.02em; }
 /* Screen pieces */
 .lp-pf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lp-pf-screen__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-.lp-pf-screen__head h4 { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); font-size: 20px; font-weight: 400; letter-spacing: -.02em; }
-.lp-pf-screen__head h4 i { color: var(--gold-muted); font-size: 20px; }
+.lp-pf-screen__head .lp-pf-screen__h { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); font-size: 20px; font-weight: 400; letter-spacing: -.02em; }
+.lp-pf-screen__head .lp-pf-screen__h i { color: var(--gold-muted); font-size: 20px; }
 .lp-pf-screen__head span { color: var(--muted-2); font-size: 13px; }
 .lp-pf-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: #EEF2F8; color: #3B4A63; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
 .lp-pf-pill--amber { background: #FFF1D6; color: #8A5A12; }
@@ -6936,7 +6936,7 @@ body .lp-page__visual-title { font-weight: 400; letter-spacing: -0.02em; }
 .lp .lp-voices__quote-mark { color: #C3CCD8; }
 
 /* icons: ink, not gold */
-.lp .lp-pf-screen__head h4 i,
+.lp .lp-pf-screen__head .lp-pf-screen__h i,
 .lp .lp-pf-note i,
 .lp .lp-fh__tab.is-active i,
 .lp .lp-paths__benefits i,
@@ -7366,7 +7366,6 @@ button.lp-demo__slot:hover { border-color: var(--ink); }
         font-family: var(--font-display);
     }
     .lp-tabbar.is-ready { transform: none; transition-timing-function: var(--tb-spring); transition-duration: .7s; }
-    .lp-tabbar.is-ready.is-tucked,
     .lp-tabbar.is-ready.is-typing { transform: translateY(calc(100% + 24px)); transition: transform .45s var(--tb-ease); }
 
     .lp-tabbar__bar {
@@ -7446,3 +7445,15 @@ button.lp-demo__slot:hover { border-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
     .lp-tabbar, .lp-tabbar *, .lp-tabbar__pill { transition: none !important; animation: none !important; }
 }
+
+/* =====================================================================
+   ACCESSIBILITY: contrast fixes from the Lighthouse audit (4.5:1 for small text)
+   ===================================================================== */
+.lp-rates__eyebrow, .lp-rates__features-label { color: #5D6B64; }
+.lp-rates__was { color: #5D6B64; }
+.lp .lp-ft-hub .lp-section__label { color: rgba(255,255,255,.72); }
+/* demo rows that are "done" read quieter through colour, not opacity, so the text still passes */
+.lp-demo .lp-pf-table tr.is-dim td { opacity: 1; }
+.lp-demo .lp-pf-table tr.is-dim td strong { color: #5C6879; font-weight: 400; }
+.lp-demo .lp-pf-table tr.is-dim td small { color: #5C6879; }
+.lp-demo .lp-pf-table tr.is-dim .lp-pf-pill { background: var(--bg-3); color: #5C6879; }

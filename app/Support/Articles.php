@@ -38,7 +38,7 @@ class Articles
                 'minutes'  => 5,
             ],
             'keep-records-as-you-go' => [
-                'title'    => 'Keep your business records as you go, not at tax time',
+                'title'    => 'Keep your records as you go, not at tax time',
                 'excerpt'  => 'A shoebox of slips costs you more than an evening. A simple routine for expenses and records that holds up.',
                 'topic'    => 'Expenses',
                 'icon'     => 'ph-wallet',
