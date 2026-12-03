@@ -1,310 +1,207 @@
 @extends('layouts.app')
 
-@section('title', 'Features for Service Business Flow | useLuminii')
-@section('description', 'Connect leads, quotes, jobs, invoices, expenses, compliance, and reporting in one service business flow.')
-@section('og_title', 'Features That Connect Your Service Business')
-@section('og_description', 'See how useLuminii connects fragmented service business operations into one controlled flow.')
+@section('title', 'Features: Enquiries, Quotes, Jobs and Invoices | useLuminii')
+@section('description', 'Every useLuminii feature: enquiries with a next action, client history, quotes clients accept online, a job calendar, invoices paid online, expenses and reports.')
+@section('og_title', 'useLuminii Features')
+@section('og_description', 'Everything between the enquiry and the paid invoice, in one place. Built for service businesses.')
 
-@push('head-styles')
-@include('partials.marketing-page-styles')
-@endpush
+@php
+    // Each module only lists what the product does today. 'screen' reuses the homepage product
+    // screens (components.partials.platform-screen); expenses and reports have their own below.
+    $modules = [
+        [
+            'id' => 'enquiries', 'label' => 'Enquiries', 'icon' => 'ph-chat-circle-text', 'screen' => 'enquiries',
+            'title' => 'Every enquiry,', 'em' => 'with a next step.',
+            'lead' => 'Enquiries from your website form, a call, a referral or WhatsApp land in one list. Each one shows what to do next, and the urgent and the oldest rise to the top.',
+            'points' => ['A lead capture form for your website, plus a shareable link and QR code', 'Where every enquiry came from: website, call, referral, email or social', 'A next action on every enquiry, so nothing waits without a reason', 'A pipeline board that flags enquiries going stale'],
+        ],
+        [
+            'id' => 'clients', 'label' => 'Clients', 'icon' => 'ph-address-book', 'screen' => 'clients',
+            'title' => 'The whole history,', 'em' => 'on one page.',
+            'lead' => 'Every request, quote, job and invoice sits on the client\'s record, so whoever picks up the phone knows the story.',
+            'points' => ['Requests, quotes, jobs and invoices on one record', 'Activity logged as it happens', 'Bring your list across from Excel, CSV, Xero or QuickBooks'],
+        ],
+        [
+            'id' => 'quotes', 'label' => 'Quotes', 'icon' => 'ph-file-text', 'screen' => 'quotes',
+            'title' => 'Quotes built from', 'em' => 'your own prices.',
+            'lead' => 'Pick from your services, set the quantities and send it as a link or a PDF. Your client accepts online, and one click turns it into a job.',
+            'points' => ['Your services and prices, set once', 'Send by link, or download a PDF', 'Clients accept, decline or ask a question online', 'An accepted quote becomes a job in one click'],
+        ],
+        [
+            'id' => 'jobs', 'label' => 'Jobs', 'icon' => 'ph-calendar-check', 'screen' => 'jobs',
+            'title' => 'Who\'s going where,', 'em' => 'and when.',
+            'lead' => 'Approved work goes on the job calendar with the client, the address and the technician attached. Every status change is logged.',
+            'points' => ['A job calendar the whole team can see', 'Assign jobs to team members', 'The quote\'s line items carry into the job', 'A status history on every job'],
+        ],
+        [
+            'id' => 'invoices', 'label' => 'Invoices', 'icon' => 'ph-receipt', 'screen' => 'payments',
+            'title' => 'From job to invoice,', 'em' => 'paid online.',
+            'lead' => 'Build the invoice from the work you did and send it as a link. Your client pays by card online, and partial payments and overdue invoices show up on their own.',
+            'points' => ['Invoices straight from the job', 'Online card payments through PayPal', 'Partial payments and balances tracked', 'Recurring invoices for maintenance contracts'],
+        ],
+        [
+            'id' => 'expenses', 'label' => 'Expenses', 'icon' => 'ph-wallet', 'screen' => null,
+            'title' => 'Costs sorted', 'em' => 'as you go.',
+            'lead' => 'Log what you spend with the vendor, the category and a photo of the slip. At month end it is already in order.',
+            'points' => ['Categories and vendors', 'Upload the receipt with each expense', 'Export to CSV for your accountant'],
+        ],
+        [
+            'id' => 'reports', 'label' => 'Reports', 'icon' => 'ph-chart-line-up', 'screen' => null,
+            'title' => 'Know where', 'em' => 'the money is.',
+            'lead' => 'See what you invoiced, what has been paid, what is overdue and what you spent, for this week, this month, this year or any range you pick.',
+            'points' => ['Invoiced, paid, outstanding and overdue', 'Quotes and jobs by status', 'Any period, up to a custom range', 'Invoice and expense exports to CSV'],
+        ],
+    ];
+
+    // What the client sees: no login, no app.
+    $hub = [
+        ['ph-file-text', 'Quotes by link', 'They open it on their phone, then accept, decline or ask a question.'],
+        ['ph-credit-card', 'Invoices they can pay', 'A pay button on the invoice takes card payments online.'],
+        ['ph-lock-key', 'Nothing to sign up for', 'Each link is private to that client. No account, no app.'],
+    ];
+
+    // Also included, on every plan where it applies (see pricing for the split).
+    $extras = [
+        ['ph-kanban', 'Pipeline board', 'Drag enquiries from New to Converted.'],
+        ['ph-users-three', 'Team members', 'Add your team and assign the work.'],
+        ['ph-bell', 'Notifications', 'Accepted quotes, payments and overdue invoices, in one inbox.'],
+        ['ph-list-checks', 'Your services list', 'One list feeds your website form and your quotes.'],
+        ['ph-whatsapp-logo', 'WhatsApp', 'Stay reachable where your clients already are.'],
+        ['ph-file-csv', 'CSV exports', 'Take your invoices and expenses anywhere.'],
+    ];
+@endphp
 
 @push('head-scripts')
 <script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "{{ url('/') }}"
-    },
-    {
-      "@@type": "ListItem",
-      "position": 2,
-      "name": "Features",
-      "item": "{{ route('features') }}"
-    }
-  ]
-}
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Features', 'item' => route('features')],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>
 @endpush
 
 @section('content')
-<div class="lp">
-    <section class="lp-ph">
+<div class="lp lp-ft">
+
+    {{-- HERO: same editorial hero as the solutions page, with an index of the modules --}}
+    <section class="lp-sol-hero" aria-labelledby="ft-heading">
         <div class="lp-wrap">
-            <div class="lp-ph__inner">
-                <div class="lp-section__label" data-aos="fade-up">Features</div>
-                <h1 class="lp-ph__h1" data-aos="fade-up" data-aos-delay="60">Features That Connect <em>Your Service Business</em></h1>
-                <p class="lp-ph__sub" data-aos="fade-up" data-aos-delay="120">From first enquiry to final report, useLuminii keeps the operating flow connected so owners can see what is happening, what needs attention, and where money is moving.</p>
-                <div class="lp-ph__breadcrumb" data-aos="fade-up" data-aos-delay="160">
-                    <a href="{{ url('/') }}">Home</a>
-                    <span>/</span>
-                    <span>Features</span>
+            <nav class="lp-sol-crumb" aria-label="Breadcrumb"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">/</span><span>Features</span></nav>
+            <h1 id="ft-heading">Everything between the enquiry<br><em>and the paid invoice.</em></h1>
+            <div class="lp-sol-hero__row">
+                <p>Seven parts of one system, sharing one client record. What you capture as an enquiry becomes the quote, the job and the invoice without being typed again.</p>
+                <div class="lp-sol-hero__actions">
+                    <div class="lp-sol-hero__buttons">
+                        <a href="{{ url('/') }}#booking" class="lp-sol-btn lp-sol-btn--solid">Get started</a>
+                        <a href="#demo" class="lp-sol-btn">Try the demo</a>
+                    </div>
+                    <span class="lp-sol-hero__meta">From R999 a month. No setup fee.</span>
                 </div>
             </div>
+            <nav class="lp-ft-index" aria-label="Features on this page">
+                <ol>
+                    @foreach($modules as $i => $m)
+                    <li><a href="#{{ $m['id'] }}"><span>{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>{{ $m['label'] }}</a></li>
+                    @endforeach
+                </ol>
+            </nav>
         </div>
     </section>
 
-    <section class="lp-page">
+    @include('components.live-demo')
+
+    {{-- MODULES: copy and capabilities beside the product screen; sides alternate --}}
+    @foreach($modules as $i => $m)
+    <section class="lp-ft-mod{{ $i % 2 ? ' lp-ft-mod--flip' : '' }}" id="{{ $m['id'] }}" aria-labelledby="ft-{{ $m['id'] }}-h">
+        <div class="lp-wrap lp-ft-mod__grid">
+            <div class="lp-ft-mod__copy">
+                <div class="lp-section__label">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }} &nbsp;{{ $m['label'] }}</div>
+                <h2 id="ft-{{ $m['id'] }}-h">{{ $m['title'] }}<br><em>{{ $m['em'] }}</em></h2>
+                <p>{{ $m['lead'] }}</p>
+                <ul class="lp-ft-mod__points">
+                    @foreach($m['points'] as $point)
+                    <li>{{ $point }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            <div class="lp-backdrop">
+                <figure class="lp-sol-trail__window lp-ft-mod__window">
+                    <div class="lp-pf-window__bar"><span class="lp-pf-wordmark">use<strong>Luminii</strong></span><span>Workspace / <b>{{ $m['label'] }}</b></span><span class="lp-pf-avatar">TN</span></div>
+                    <div class="lp-pf-screen">
+                        @if($m['screen'])
+                            @include('components.partials.platform-screen', ['key' => $m['screen'], 'view' => ['title' => $m['label'], 'icon' => $m['icon']]])
+                        @elseif($m['id'] === 'expenses')
+                            <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Expenses</h4><span>TN Plumbing</span></div>
+                            <table class="lp-pf-table">
+                                <caption class="lp-pf-sr">Illustrative expense records</caption>
+                                <thead><tr><th>Vendor</th><th>Category</th><th>Amount</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Riverside Plumbing Supplies</strong><small>Geyser and fittings · slip attached</small></td><td><span class="lp-pf-pill">Materials</span></td><td>R4,120</td></tr>
+                                    <tr><td><strong>Northside Fuel</strong><small>Fuel · slip attached</small></td><td><span class="lp-pf-pill">Travel</span></td><td>R860</td></tr>
+                                    <tr><td><strong>Mobile contract</strong><small>Team phones · monthly</small></td><td><span class="lp-pf-pill">Overheads</span></td><td>R1,150</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="lp-pf-note"><i class="ph ph-paperclip" aria-hidden="true"></i><span>Vendor, category and the slip together. <strong>Ready for month end.</strong></span></p>
+                        @else
+                            <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Reports</h4><span>This month</span></div>
+                            <dl class="lp-ft-stats">
+                                <div><dt>Invoiced</dt><dd>R48,600</dd></div>
+                                <div><dt>Paid</dt><dd>R39,250</dd></div>
+                                <div><dt>Outstanding</dt><dd>R9,350</dd></div>
+                                <div><dt>Expenses</dt><dd>R14,780</dd></div>
+                            </dl>
+                            <table class="lp-pf-table">
+                                <caption class="lp-pf-sr">Illustrative job counts by status</caption>
+                                <thead><tr><th>Jobs</th><th>Count</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Scheduled</td><td>6</td></tr>
+                                    <tr><td>Completed</td><td>14</td></tr>
+                                    <tr><td><span class="lp-pf-pill lp-pf-pill--amber">Overdue invoices</span></td><td>2</td></tr>
+                                </tbody>
+                            </table>
+                        @endif
+                    </div>
+                </figure>
+            </div>
+        </div>
+    </section>
+    @endforeach
+
+    {{-- CLIENT HUB: what the client sees, on the navy band --}}
+    <section class="lp-ft-hub" aria-labelledby="hub-heading">
         <div class="lp-wrap">
-            <div class="lp-page__section">
-                <div class="lp-page__grid">
-                    <div>
-                        <div class="lp-page__eyebrow">Connected Business Flow</div>
-                        <p class="lp-page__lead">UseLuminii is built around the full service-business journey: website leads, lead management, quotes, jobs, invoices, expenses, compliance support, and reports in one controlled operating system.</p>
-                        <div class="lp-page__links">
-                            <a href="{{ route('solutions.business-operating-system') }}" class="lp-page__link-chip">See the solution page</a>
-                            <a href="{{ route('pricing') }}" class="lp-page__link-chip">View pricing</a>
-                            <a href="{{ route('contact.page') }}" class="lp-page__link-chip">Get started</a>
-                            <a href="{{ route('security') }}" class="lp-page__link-chip">Review security</a>
-                        </div>
-                    </div>
-                    <div class="lp-page__visual">
-                        <div class="lp-page__visual-head">
-                            <div class="lp-page__visual-title">Business Flow Overview</div>
-                            <div class="lp-page__visual-badge">Owner visibility</div>
-                        </div>
-                        <div class="lp-page__visual-rows">
-                            <div class="lp-page__visual-row">
-                                <div class="lp-page__visual-icon"><i class="ph ph-globe"></i></div>
-                                <div>
-                                    <strong>Website Leads</strong>
-                                    <span>Capture enquiries from the website, forms, and inbound channels with the right context.</span>
-                                </div>
-                                <div class="lp-page__pill lp-page__pill--gold">Captured</div>
-                            </div>
-                            <div class="lp-page__visual-row">
-                                <div class="lp-page__visual-icon"><i class="ph ph-address-book-tabs"></i></div>
-                                <div>
-                                    <strong>Lead to Quote</strong>
-                                    <span>Move leads into a clear follow-up and quoting process without switching systems.</span>
-                                </div>
-                                <div class="lp-page__pill lp-page__pill--teal">In flow</div>
-                            </div>
-                            <div class="lp-page__visual-row">
-                                <div class="lp-page__visual-icon"><i class="ph ph-calendar-check"></i></div>
-                                <div>
-                                    <strong>Quote to Job</strong>
-                                    <span>Approved work becomes scheduled work with cleaner handoff into delivery.</span>
-                                </div>
-                                <div class="lp-page__pill lp-page__pill--navy">Assigned</div>
-                            </div>
-                            <div class="lp-page__visual-row">
-                                <div class="lp-page__visual-icon"><i class="ph ph-chart-line-up"></i></div>
-                                <div>
-                                    <strong>Job to Control</strong>
-                                    <span>Invoices, expenses, compliance support, and reporting stay tied to real activity.</span>
-                                </div>
-                                <div class="lp-page__pill lp-page__pill--teal">Visible</div>
-                            </div>
-                        </div>
-                    </div>
+            <header class="lp-ft-hub__intro">
+                <div>
+                    <div class="lp-section__label">For your clients</div>
+                    <h2 id="hub-heading">What your<br><em>client sees.</em></h2>
                 </div>
-            </div>
+                <p>Quotes and invoices go out as private links. Your client deals with them on their phone, and you see the answer in useLuminii.</p>
+            </header>
+            <ul class="lp-ft-hub__list">
+                @foreach($hub as [$icon, $name, $line])
+                <li><i class="ph {{ $icon }}" aria-hidden="true"></i><strong>{{ $name }}</strong><p>{{ $line }}</p></li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
 
-            <div class="lp-page__section">
-                <h2>The Connected <em>Business Flow</em></h2>
-                <p>Most service businesses do not struggle because they lack tools. They struggle because the tools do not share one operating flow. useLuminii connects the parts that usually live in WhatsApp chats, spreadsheets, notebooks, inboxes, and memory.</p>
-                <div class="lp-page__metrics">
-                    <div class="lp-page__metrics-grid">
-                        <div class="lp-page__metric">
-                            <div class="lp-page__metric-value">1</div>
-                            <strong>Connected journey</strong>
-                            <span>The customer flow stays in one operating path instead of being rebuilt at every handoff.</span>
-                        </div>
-                        <div class="lp-page__metric">
-                            <div class="lp-page__metric-value">7</div>
-                            <strong>Core control points</strong>
-                            <span>Lead capture, quoting, jobs, invoicing, expenses, compliance support, and reporting.</span>
-                        </div>
-                        <div class="lp-page__metric">
-                            <div class="lp-page__metric-value">0</div>
-                            <strong>Need for guesswork</strong>
-                            <span>Owners get a clearer operational picture without relying on memory or scattered chat threads.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>Website <em>Lead Capture</em></h2>
-                <p>The website is not treated like a separate marketing asset. It is the first step in the operating flow. Enquiries are captured clearly, routed properly, and kept attached to the customer record from the start.</p>
-                <div class="lp-page__mini-grid">
-                    <div class="lp-page__mini">
-                        <strong>Cleaner intake</strong>
-                        <span>Lead details arrive in a format the team can act on immediately.</span>
-                    </div>
-                    <div class="lp-page__mini">
-                        <strong>Less dropped context</strong>
-                        <span>Service type, customer details, and next-step needs remain tied to the enquiry.</span>
-                    </div>
-                    <div class="lp-page__mini">
-                        <strong>Faster response</strong>
-                        <span>Teams can move from first contact into follow-up without rebuilding the record.</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>Lead <em>Management</em></h2>
-                <p>Every enquiry needs a next step. useLuminii helps teams track response status, follow-up activity, and whether the business is losing leads before a quote even goes out.</p>
-                <div class="lp-page__timeline">
-                    <div class="lp-page__timeline-items">
-                        <div class="lp-page__timeline-item">
-                            <div class="lp-page__timeline-label">First contact</div>
-                            <div class="lp-page__timeline-body">
-                                <strong>See where new enquiries are sitting</strong>
-                                <span>Know which leads still need response, who owns them, and what the next action should be.</span>
-                            </div>
-                        </div>
-                        <div class="lp-page__timeline-item">
-                            <div class="lp-page__timeline-label">Follow-up</div>
-                            <div class="lp-page__timeline-body">
-                                <strong>Keep response discipline visible</strong>
-                                <span>Reduce the chance that hot leads disappear into inboxes or WhatsApp threads.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>Quote <em>Management</em></h2>
-                <p>Quotes are part of the business flow, not a disconnected document exercise. Teams can prepare, send, and track quotes while keeping pricing, service scope, and customer details linked to the same record.</p>
-                <div class="lp-page__cards-3">
-                    <div class="lp-page__card">
-                        <h3>Quoting context</h3>
-                        <p>Customer details, service requirements, and communication history stay close to the quote itself.</p>
-                    </div>
-                    <div class="lp-page__card">
-                        <h3>Clear approval path</h3>
-                        <p>Teams can see what is sent, what is waiting, and what is ready to become scheduled work.</p>
-                    </div>
-                    <div class="lp-page__card">
-                        <h3>Less repeat admin</h3>
-                        <p>Approved quotes do not need to be manually reconstructed to continue the workflow.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>Job <em>Management</em></h2>
-                <p>Once work is approved, the next challenge is execution. Scheduling, assignment, visibility, and updates all need to happen without admin chaos. useLuminii helps teams keep jobs moving with fewer handoff mistakes.</p>
-                <div class="lp-page__rail">
-                    <div class="lp-page__rail-head">
-                        <div>
-                            <h3>Execution rail</h3>
-                            <p>The handoff from approved work into delivery should be clear, visible, and controlled.</p>
-                        </div>
-                        <div class="lp-page__pill lp-page__pill--gold">Field-ready</div>
-                    </div>
-                    <div class="lp-page__rail-steps">
-                        <div class="lp-page__rail-step">
-                            <div class="lp-page__rail-num">1</div>
-                            <div>
-                                <strong>Schedule the right work</strong>
-                                <span>Turn approvals into scheduled jobs with the right service details already attached.</span>
-                            </div>
-                        </div>
-                        <div class="lp-page__rail-step">
-                            <div class="lp-page__rail-num">2</div>
-                            <div>
-                                <strong>Assign with context</strong>
-                                <span>Teams should not have to search multiple tools to understand what needs to be done.</span>
-                            </div>
-                        </div>
-                        <div class="lp-page__rail-step">
-                            <div class="lp-page__rail-num">3</div>
-                            <div>
-                                <strong>Track completion cleanly</strong>
-                                <span>Operational completion should feed straight into billing and reporting readiness.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>Invoice <em>Management</em></h2>
-                <p>Invoices should reflect real work completed, not another disconnected admin step. Keeping invoicing close to the job flow helps businesses bill faster and keep financial records cleaner.</p>
-                <div class="lp-page__compare">
-                    <div class="lp-page__compare-grid">
-                        <div class="lp-page__compare-block lp-page__compare-block--soft">
-                            <h3>Disconnected billing</h3>
-                            <p>Teams chase job details after the fact, rebuild pricing, and lose time between work completed and money collected.</p>
-                        </div>
-                        <div class="lp-page__compare-block lp-page__compare-block--strong">
-                            <h3>Connected invoicing</h3>
-                            <p>Billing stays linked to approved work and completed jobs, helping owners move faster with cleaner records.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>Expense <em>Tracking</em></h2>
-                <p>When expenses sit outside the operating system, owners lose margin visibility. useLuminii helps keep records organised so job activity and cost visibility stay closer together.</p>
-                <div class="lp-page__cards-3">
-                    <div class="lp-page__point">
-                        <h3>Closer margin visibility</h3>
-                        <p>Keep cost records closer to the operational work that created them.</p>
-                    </div>
-                    <div class="lp-page__point">
-                        <h3>Cleaner month-end</h3>
-                        <p>Reduce the scramble that happens when expenses are spread across receipts, messages, and memory.</p>
-                    </div>
-                    <div class="lp-page__point">
-                        <h3>Better owner oversight</h3>
-                        <p>Understand where money is moving without building a second admin system outside the platform.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>Compliance <em>Tracking</em></h2>
-                <p>Service businesses often need better discipline around records, documents, and financial traceability. useLuminii supports better compliance tracking by keeping the operational record more organised.</p>
-                <div class="lp-page__visual">
-                    <div class="lp-page__visual-head">
-                        <div class="lp-page__visual-title">Compliance support view</div>
-                        <div class="lp-page__visual-badge">POPIA-aware</div>
-                    </div>
-                    <div class="lp-page__visual-rows">
-                        <div class="lp-page__visual-row">
-                            <div class="lp-page__visual-icon"><i class="ph ph-folders"></i></div>
-                            <div>
-                                <strong>Organised records</strong>
-                                <span>Keep documents, customer context, and job-linked records easier to find and manage.</span>
-                            </div>
-                            <div class="lp-page__pill lp-page__pill--navy">Structured</div>
-                        </div>
-                        <div class="lp-page__visual-row">
-                            <div class="lp-page__visual-icon"><i class="ph ph-shield-check"></i></div>
-                            <div>
-                                <strong>Cleaner traceability</strong>
-                                <span>Support better operational discipline around what happened, when, and against which customer or job.</span>
-                            </div>
-                            <div class="lp-page__pill lp-page__pill--teal">Tracked</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <div class="lp-page__cta-band">
-                    <h2>Reports and <em>Control</em></h2>
-                    <p>Owners need to see what is coming in, what is stuck, what has been completed, and where pressure is building. Reports matter when they stay connected to real operational activity.</p>
-                    <div class="lp-page__links">
-                        <a href="{{ route('pricing') }}" class="lp-page__link-chip">View pricing</a>
-                        <a href="{{ route('security') }}" class="lp-page__link-chip">Review security</a>
-                        <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--primary lp-btn--sm">Get started</a>
-                        <a href="{{ route('solutions.business-operating-system') }}" class="lp-btn lp-btn--outline lp-btn--sm">Get Your Business Flow Assessed</a>
-                    </div>
-                </div>
-            </div>
+    {{-- ALSO INCLUDED: plain list --}}
+    <section class="lp-sol-works" aria-labelledby="extras-heading">
+        <div class="lp-wrap lp-sol-split">
+            <header class="lp-sol-split__intro">
+                <div class="lp-section__label">Also included</div>
+                <h2 id="extras-heading">The parts that<br><em>hold it together.</em></h2>
+                <p>Which plan includes what is on the <a href="{{ route('pricing') }}#compare" class="lp-ft-link">pricing page</a>.</p>
+            </header>
+            <ul class="lp-sol-works__list">
+                @foreach($extras as [$icon, $name, $line])
+                <li><i class="ph {{ $icon }}" aria-hidden="true"></i><strong>{{ $name }}</strong><p>{{ $line }}</p></li>
+                @endforeach
+            </ul>
         </div>
     </section>
 

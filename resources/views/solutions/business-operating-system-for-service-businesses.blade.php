@@ -38,7 +38,7 @@
         ['Quotes typed up in Word at night', 'Quotes built from your own prices, approved online'],
         ['A whiteboard and a group chat', 'A job calendar your whole team can see'],
         ['A spreadsheet of who still owes you', 'Invoices that flag themselves when they\'re overdue'],
-        ['A shoebox of slips at tax time', 'Expenses logged against the work, with reports'],
+        ['A shoebox of slips at tax time', 'Expenses logged with the slip, ready for reports'],
     ];
 
     // Industries that match the quote → job → invoice flow today.
@@ -66,28 +66,37 @@
 @section('content')
 <div class="lp">
 
-    {{-- HERO: editorial, left-aligned; copy and actions sit in a row under the headline --}}
-    <section class="lp-sol-hero" aria-labelledby="sol-heading">
-        <div class="lp-wrap">
-            <nav class="lp-sol-crumb" aria-label="Breadcrumb"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">/</span><span>Service businesses</span></nav>
-            <h1 id="sol-heading">Every job, from the first message<br><em>to the money in the bank.</em></h1>
-            <div class="lp-sol-hero__row">
-                <p>useLuminii is a business operating system for service businesses. Enquiries, quotes, jobs and invoices live in one place, so nothing falls between WhatsApp, a notebook and a spreadsheet.</p>
-                <div class="lp-sol-hero__actions">
-                    <div class="lp-sol-hero__buttons">
-                        <a href="{{ url('/') }}#booking" class="lp-sol-btn lp-sol-btn--solid">Get started</a>
-                        <a href="{{ route('pricing') }}" class="lp-sol-btn">See pricing</a>
-                    </div>
-                    <span class="lp-sol-hero__meta">From R999 a month. No setup fee.</span>
+    {{-- HERO: same layout as the homepage (centred copy on the tint, then a navy stage);
+         here the stage holds the working demo instead of product tabs --}}
+    <section class="lp-fh lp-fh--sol" id="sol-top" aria-labelledby="sol-heading">
+        <div class="lp-wrap lp-fh__wrap">
+            <div class="lp-fh__copy">
+                <div class="lp-fh__eyebrow">For service businesses</div>
+                <h1 class="lp-fh__h1" id="sol-heading">
+                    <span class="lp-fh__h1-line">Every job, from first message</span>
+                    <span class="lp-fh__h1-line">to <span class="lp-fh__accent">money in the bank</span></span>
+                </h1>
+                <p class="lp-fh__sub">useLuminii is a business operating system for service businesses. Enquiries, quotes, jobs and invoices live in one place, so nothing falls between WhatsApp, a notebook and a spreadsheet.</p>
+                <div class="lp-fh__ctas">
+                    <a href="{{ url('/') }}#booking" class="lp-fh__btn lp-fh__btn--solid">Get started</a>
+                    <a href="#demo" class="lp-fh__btn lp-fh__btn--ghost">Try it below <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
                 </div>
+                <p class="lp-fh__trust">From R999 a month · No setup fee · Free setup call</p>
+            </div>
+
+            <div class="lp-fh__stage lp-fh__stage--demo">
+                @include('components.live-demo', ['bare' => true])
             </div>
         </div>
     </section>
 
     @include('components.trusted')
 
+    {{-- STACK: each section is a card that sticks while the next slides over it; the CTA slides over the last --}}
+    <div class="lp-stack" data-stack>
+
     {{-- LEAKS: sticky heading left, a week in timestamps right --}}
-    <section class="lp-sol-leak" aria-labelledby="leak-heading">
+    <section class="lp-sol-leak lp-stack__card" aria-labelledby="leak-heading">
         <div class="lp-wrap lp-sol-split">
             <header class="lp-sol-split__intro">
                 <div class="lp-section__label">The problem</div>
@@ -103,7 +112,7 @@
     </section>
 
     {{-- TRAIL: one job through the product. Steps are tabs; the window shows the real screen. --}}
-    <section class="lp-sol-trail" aria-labelledby="trail-heading" data-sol-trail>
+    <section class="lp-sol-trail lp-stack__card" aria-labelledby="trail-heading" data-sol-trail>
         <div class="lp-wrap">
             <header class="lp-sol-trail__intro">
                 <div>
@@ -142,8 +151,9 @@
         </div>
     </section>
 
+
     {{-- SWAPS: what it replaces, as a two-column ledger --}}
-    <section class="lp-sol-swap" aria-labelledby="swap-heading">
+    <section class="lp-sol-swap lp-stack__card" aria-labelledby="swap-heading">
         <div class="lp-wrap lp-sol-split">
             <header class="lp-sol-split__intro">
                 <div class="lp-section__label">What it replaces</div>
@@ -163,7 +173,7 @@
     </section>
 
     {{-- FIT: the industries the flow suits today --}}
-    <section class="lp-sol-fit" aria-labelledby="fit-heading">
+    <section class="lp-sol-fit lp-stack__card" aria-labelledby="fit-heading">
         <div class="lp-wrap">
             <header class="lp-sol-fit__intro">
                 <div class="lp-section__label">Who it's for</div>
@@ -182,7 +192,7 @@
     </section>
 
     {{-- WORKS WITH: plain list, no borrowed logos --}}
-    <section class="lp-sol-works" aria-labelledby="works-heading">
+    <section class="lp-sol-works lp-stack__card" aria-labelledby="works-heading">
         <div class="lp-wrap lp-sol-split">
             <header class="lp-sol-split__intro">
                 <div class="lp-section__label">Works with</div>
@@ -196,7 +206,10 @@
         </div>
     </section>
 
+    <div class="lp-stack__end">
     @include('components.cta')
+    </div>
+    </div>
 </div>
 @endsection
 
@@ -230,6 +243,43 @@
             show(tabs[(i + n + tabs.length) % tabs.length], true);
         });
     });
+})();
+
+// Stacked cards: each card sticks (by its bottom edge if taller than the screen, so nothing is cut
+// off); as the next card slides over, the one underneath shrinks back slightly and dims.
+(function () {
+    var stack = document.querySelector('[data-stack]');
+    if (!stack) return;
+    var cards = [].slice.call(stack.querySelectorAll('.lp-stack__card'));
+    var layers = cards.concat([stack.querySelector('.lp-stack__end')]);
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ticking = false;
+    function place() {
+        var vh = window.innerHeight;
+        cards.forEach(function (c, i) {
+            var top = Math.min(88 + i * 12, vh - c.offsetHeight - 16);
+            c.style.top = Math.round(top) + 'px';
+            c.dataset.top = Math.round(top);
+        });
+        update();
+    }
+    function update() {
+        ticking = false;
+        if (still) return;
+        var vh = window.innerHeight;
+        cards.forEach(function (c, i) {
+            var next = layers[i + 1];
+            var nt = next.getBoundingClientRect().top;
+            // 0 while the next card is below the screen, 1 when it has covered this one
+            var p = Math.max(0, Math.min(1, (vh - nt) / Math.max(1, vh - (+c.dataset.top || 0))));
+            c.style.setProperty('--stack-p', p.toFixed(3));
+        });
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    place();
 })();
 </script>
 @endpush

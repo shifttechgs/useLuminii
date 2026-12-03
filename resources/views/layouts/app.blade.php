@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (document.querySelector('[data-aos]')) return;
     var skip = '.lp-fh, .lp-sol-hero, .lp-ph, .lp-trust, .lp-gap, .lp-workflow, .lp-setup';
-    var items = '.lp-sol-leak__list > li, .lp-sol-fit__grid > li, .lp-sol-works__list > li, .lp-sol-swap__row, .lp-every__list > li, .lp-rates__plans > article, .lp-cost__ledger > li, .lp-pfaq__list > .lp-faq-item, .lp-sol-trail__steps > .lp-sol-trail__step, .lp-paths__index > li, .lp-voices__supporting > figure, .lp-questions__list > .lp-questions__item';
+    var items = '.lp-sol-leak__list > li, .lp-sol-fit__grid > li, .lp-sol-works__list > li, .lp-sol-swap__row, .lp-every__list > li, .lp-rates__plans > article, .lp-cost__ledger > li, .lp-pfaq__list > .lp-faq-item, .lp-sol-trail__steps > .lp-sol-trail__step, .lp-paths__index > li, .lp-voices__supporting > figure, .lp-questions__list > .lp-questions__item, .lp-ft-mod__points > li, .lp-ft-hub__list > li, .lp-sol-works__list > li';
     // sections with their own motion: only their intro fades up
     var intros = '.lp-gap__intro, .lp-workflow__intro, .lp-setup__intro';
     var targets = [];
@@ -532,7 +532,7 @@ document.addEventListener('DOMContentLoaded', function () {
             else tag(child, depth + 1);
         });
     }
-    document.querySelectorAll('.lp > section').forEach(function (section) {
+    document.querySelectorAll('.lp > section, .lp-stack > section, .lp-stack__end > section').forEach(function (section) {
         if (section.matches('.lp-gap')) {
             // Execution gap: intro lines in turn, then the four rail steps, then the docket.
             // Scenes switch by opacity while pinned, so the scenes box is revealed as one piece;
