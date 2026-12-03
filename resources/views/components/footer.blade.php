@@ -39,9 +39,9 @@
             </div>
             <div class="lp-footer__col--wide">
                 <p class="lp-footer__col-title">Industries</p>
-                <ul class="lp-footer__links lp-footer__links--plain">
-                    @foreach(['Salons & spas', 'Home services & trades', 'Estate agents', 'Solar installers', 'Fitness & studios', 'Dentists & clinics', 'Med spas', 'Chiropractors', 'Auto dealers'] as $industry)
-                    <li>{{ $industry }}</li>
+                <ul class="lp-footer__links">
+                    @foreach(\App\Support\Industries::all() as $indSlug => $ind)
+                    <li><a href="{{ route('industries.show', $indSlug) }}" class="lp-footer__link">{{ $ind['name'] }}</a></li>
                     @endforeach
                 </ul>
             </div>

@@ -42,6 +42,17 @@ Route::get('/about', fn () => view('about'))->name('about');
 Route::get('/security', fn () => view('security'))->name('security');
 Route::get('/privacy-policy', fn () => view('privacy-policy'))->name('privacy-policy');
 Route::get('/terms', fn () => view('terms'))->name('terms');
+Route::get('/industries/{slug}', function (string $slug) {
+    $industry = \App\Support\Industries::find($slug) ?? abort(404);
+    $others = array_diff_key(\App\Support\Industries::all(), [$slug => true]);
+    return view('industries.show', compact('slug', 'industry', 'others'));
+})->where('slug', '[a-z-]+')->name('industries.show');
+Route::get('/articles', fn () => view('articles.index', ['articles' => \App\Support\Articles::all()]))->name('articles.index');
+Route::get('/articles/{slug}', function (string $slug) {
+    $article = \App\Support\Articles::find($slug) ?? abort(404);
+    $others = array_diff_key(\App\Support\Articles::all(), [$slug => true]);
+    return view('articles.show', compact('slug', 'article', 'others'));
+})->where('slug', '[a-z0-9-]+')->name('articles.show');
 Route::post('/contact', [ContactController::class, 'submitForm'])->middleware(\App\Http\Middleware\UsePlatformBusiness::class)->name('contact.submit');
 Route::post('/book-demo', [ContactController::class, 'bookDemo'])->middleware(\App\Http\Middleware\UsePlatformBusiness::class)->name('demo.submit');
 Route::post('/personal/early-access', [\App\Http\Controllers\PersonalEarlyAccessController::class, 'store'])

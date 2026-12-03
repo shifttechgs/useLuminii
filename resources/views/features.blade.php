@@ -46,6 +46,12 @@
             'points' => ['Categories and vendors', 'Upload the receipt with each expense', 'Export to CSV for your accountant'],
         ],
         [
+            'id' => 'stock', 'label' => 'Stock', 'icon' => 'ph-package', 'screen' => null,
+            'title' => 'Know your stock', 'em' => 'before you run out.',
+            'lead' => 'Keep a list of the parts and materials you carry. Add them to a job, and they come off stock when the job is completed. On the Business plan.',
+            'points' => ['Quantity on hand, cost and sell price for every item', 'Parts on a job come off stock when it\'s completed, and go back if it\'s reopened', 'A notification when an item drops to its reorder level', 'A history of every change: received, used, counted'],
+        ],
+        [
             'id' => 'reports', 'label' => 'Reports', 'icon' => 'ph-chart-line-up', 'screen' => null,
             'title' => 'Know where', 'em' => 'the money is.',
             'lead' => 'See what you invoiced, what has been paid, what is overdue and what you spent, for this week, this month, this year or any range you pick.',
@@ -87,20 +93,21 @@
 @section('content')
 <div class="lp lp-ft">
 
-    {{-- HERO: same editorial hero as the solutions page, with an index of the modules --}}
-    <section class="lp-sol-hero" aria-labelledby="ft-heading">
-        <div class="lp-wrap">
-            <nav class="lp-sol-crumb" aria-label="Breadcrumb"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">/</span><span>Features</span></nav>
-            <h1 id="ft-heading">Everything between the enquiry<br><em>and the paid invoice.</em></h1>
-            <div class="lp-sol-hero__row">
-                <p>Seven parts of one system, sharing one client record. What you capture as an enquiry becomes the quote, the job and the invoice without being typed again.</p>
-                <div class="lp-sol-hero__actions">
-                    <div class="lp-sol-hero__buttons">
-                        <a href="{{ url('/') }}#booking" class="lp-sol-btn lp-sol-btn--solid">Get started</a>
-                        <a href="#demo" class="lp-sol-btn">Try the demo</a>
-                    </div>
-                    <span class="lp-sol-hero__meta">From R999 a month. No setup fee.</span>
+    {{-- HERO: the homepage hero (centred copy on the tint), with an index of the modules below --}}
+    <section class="lp-fh lp-fh--copy lp-fh--features" id="features-top" aria-labelledby="ft-heading">
+        <div class="lp-wrap lp-fh__wrap">
+            <div class="lp-fh__copy">
+                <div class="lp-fh__eyebrow">Features</div>
+                <h1 class="lp-fh__h1" id="ft-heading">
+                    <span class="lp-fh__h1-line">Everything you need,</span>
+                    <span class="lp-fh__h1-line"><span class="lp-fh__accent">enquiry to paid invoice</span></span>
+                </h1>
+                <p class="lp-fh__sub">Seven parts of one system, sharing one client record. What you capture as an enquiry becomes the quote, the job and the invoice without being typed again.</p>
+                <div class="lp-fh__ctas">
+                    <a href="{{ url('/') }}#booking" class="lp-fh__btn lp-fh__btn--solid">Get started</a>
+                    <a href="#demo" class="lp-fh__btn lp-fh__btn--ghost">Try the demo <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
                 </div>
+                <p class="lp-fh__trust">From R499 a month · No setup fee · Free setup call</p>
             </div>
             <nav class="lp-ft-index" aria-label="Features on this page">
                 <ol>
@@ -146,6 +153,18 @@
                                 </tbody>
                             </table>
                             <p class="lp-pf-note"><i class="ph ph-paperclip" aria-hidden="true"></i><span>Vendor, category and the slip together. <strong>Ready for month end.</strong></span></p>
+                        @elseif($m['id'] === 'stock')
+                            <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Stock</h4><span>TN Plumbing</span></div>
+                            <table class="lp-pf-table">
+                                <caption class="lp-pf-sr">Illustrative stock items</caption>
+                                <thead><tr><th>Item</th><th>On hand</th><th>Next action</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Geyser 150L</strong><small>Reorder at 2</small></td><td>1 each</td><td><span class="lp-pf-pill lp-pf-pill--amber">Reorder now</span></td></tr>
+                                    <tr><td><strong>Copper pipe 15mm</strong><small>Reorder at 20</small></td><td>64 metre</td><td><span class="lp-pf-pill lp-pf-pill--green">In stock</span></td></tr>
+                                    <tr><td><strong>Elbow 15mm</strong><small>Reorder at 30</small></td><td>118 each</td><td><span class="lp-pf-pill lp-pf-pill--green">In stock</span></td></tr>
+                                </tbody>
+                            </table>
+                            <p class="lp-pf-note"><i class="ph ph-check-circle" aria-hidden="true"></i><span>Job JOB-4F21 completed: 6 m copper pipe and 4 elbows <strong>taken off stock.</strong></span></p>
                         @else
                             <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Reports</h4><span>This month</span></div>
                             <dl class="lp-ft-stats">
@@ -172,7 +191,7 @@
     @endforeach
 
     {{-- CLIENT HUB: what the client sees, on the navy band --}}
-    <section class="lp-ft-hub" aria-labelledby="hub-heading">
+    <section class="lp-ft-hub" id="client-hub" aria-labelledby="hub-heading">
         <div class="lp-wrap">
             <header class="lp-ft-hub__intro">
                 <div>
@@ -190,7 +209,7 @@
     </section>
 
     {{-- ALSO INCLUDED: plain list --}}
-    <section class="lp-sol-works" aria-labelledby="extras-heading">
+    <section class="lp-sol-works" id="extras" aria-labelledby="extras-heading">
         <div class="lp-wrap lp-sol-split">
             <header class="lp-sol-split__intro">
                 <div class="lp-section__label">Also included</div>
