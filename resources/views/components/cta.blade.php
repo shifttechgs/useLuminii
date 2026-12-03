@@ -78,9 +78,9 @@
                     <h3 class="lp-cta__card-h3">Let's get you set up.</h3>
                     <p class="lp-cta__card-sub">Tell us what you do and what you charge. We'll set up your quotes and invoices, in plain language.</p>
                     @else
-                    <div class="lp-section__label" style="margin-bottom:12px;">Demo request</div>
-                    <h3 class="lp-cta__card-h3">Let's find a time.</h3>
-                    <p class="lp-cta__card-sub">Tell us a little about your business. We'll contact you to arrange your demo.</p>
+                    {{-- the section already has its label ("Let's talk"); the card only needs its own heading --}}
+                    <h3 class="lp-cta__card-h3">Let's get you started.</h3>
+                    <p class="lp-cta__card-sub">Tell us a little about your business. We'll contact you to walk you through it and set you up.</p>
                     @endif
 
                     @if(!$isPersonal)
@@ -183,12 +183,12 @@
                                 <span>Sending...</span>
                             </span>
                             <span class="lp-cta__submit-label">
-                                {{ $isPersonal ? 'Book My Setup Call' : 'Request a demo' }}
+                                {{ $isPersonal ? 'Book My Setup Call' : 'Get started' }}
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                             </span>
                         </button>
 
-                        <p class="lp-cta__card-note">No payment details needed. We'll contact you to arrange a time.</p>
+                        <p class="lp-cta__card-note">No payment details needed. We'll be in touch to set things up.</p>
                     </form>
                     @endif
                 </div>

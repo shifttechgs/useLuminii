@@ -1,260 +1,235 @@
 @extends('layouts.app')
 
 @section('title', 'Business Operating System for Service Businesses')
-@section('description', 'A business operating system for service businesses that connects leads, quotes, jobs, invoices, expenses, and reporting.')
-@section('keywords', 'business operating system for service businesses, service business software, service business CRM, business management system for service companies, service business automation software')
+@section('description', 'useLuminii connects enquiries, quotes, jobs, invoices and expenses for service businesses, so no job gets lost between WhatsApp, a notebook and a spreadsheet. No setup fee.')
+@section('keywords', 'business operating system for service businesses, service business software, service business CRM, business management system for service companies, job management software South Africa')
 @section('og_title', 'A Business Operating System for Service Businesses')
-@section('og_description', 'See how useLuminii gives service-business owners more clarity, control, and less chaos.')
+@section('og_description', 'One record from the first enquiry to the paid invoice. Built for service businesses in South Africa.')
 
-@push('head-styles')
-@include('partials.marketing-page-styles')
-@endpush
+@php
+    // Where work leaks out: a plain week, told in timestamps. No statistics we can't source.
+    $leaks = [
+        ['Mon 07:40', 'A new enquiry arrives on WhatsApp while you\'re on a job. By lunch it\'s buried under forty other messages.'],
+        ['Tue 16:10', 'You price the job in your head and promise a quote tonight. It\'s still in drafts on Friday.'],
+        ['Thu 09:00', 'The client says yes on the phone. Nobody writes down the day, the address or who\'s going.'],
+        ['Month end', 'Three finished jobs were never invoiced. You find out when the bank balance doesn\'t add up.'],
+    ];
+
+    // One job carried through the product. Each step opens the real screen from the homepage
+    // (components.partials.platform-screen), so the sample client is the same everywhere.
+    $trail = [
+        'enquiries' => ['Enquiry', 'ph-chat-circle-text', 'Amina asks for a new water heater.', 'Her request lands in your enquiry list with the next thing to do: make first contact.', 'Enquiries'],
+        'quotes'    => ['Quote', 'ph-file-text', 'You quote R8,500. She accepts.', 'The quote is built against her record, and accepting it creates the job for you.', 'Quotes'],
+        'jobs'      => ['Job', 'ph-calendar-check', 'Thabo is booked for 11:00.', 'The appointment, the technician and the status sit in one record the whole team can see.', 'Jobs'],
+        'payments'  => ['Invoice', 'ph-receipt', 'The invoice goes out from the job.', 'Payments are recorded against it, so you always know what is still outstanding.', 'Payments'],
+    ];
+
+    // Works with: only what the product supports today.
+    $integrations = [
+        ['ph-whatsapp-logo', 'WhatsApp', 'Stay reachable on the channel your clients already use.'],
+        ['ph-credit-card', 'Online card payments', 'Clients pay their invoices online through PayPal.'],
+        ['ph-file-xls', 'Excel and CSV', 'Bring your client list across, and export your reports.'],
+        ['ph-arrow-square-in', 'Xero and QuickBooks', 'Switching? We import your clients from their exports.'],
+    ];
+
+    // What it replaces: the tool people use today, and what takes its place.
+    $swaps = [
+        ['WhatsApp threads and missed calls', 'One list of enquiries, each with the next thing to do'],
+        ['Quotes typed up in Word at night', 'Quotes built from your own prices, approved online'],
+        ['A whiteboard and a group chat', 'A job calendar your whole team can see'],
+        ['A spreadsheet of who still owes you', 'Invoices that flag themselves when they\'re overdue'],
+        ['A shoebox of slips at tax time', 'Expenses logged against the work, with reports'],
+    ];
+
+    // Industries that match the quote → job → invoice flow today.
+    $fits = [
+        ['Home services & trades', 'Call-outs, quotes and follow-up work, tracked per client and address.'],
+        ['Solar installers', 'Long quotes, site visits and staged installs, without losing the lead in between.'],
+        ['Estate agents', 'Every buyer and seller enquiry captured, with a next step against each one.'],
+        ['Auto dealers', 'Enquiries from every listing in one place, followed up before they go cold.'],
+    ];
+@endphp
 
 @push('head-scripts')
 <script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "{{ url('/') }}"
-    },
-    {
-      "@@type": "ListItem",
-      "position": 2,
-      "name": "Solutions",
-      "item": "{{ url('/solutions/business-operating-system-for-service-businesses') }}"
-    },
-    {
-      "@@type": "ListItem",
-      "position": 3,
-      "name": "Business Operating System for Service Businesses",
-      "item": "{{ route('solutions.business-operating-system') }}"
-    }
-  ]
-}
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Business Operating System for Service Businesses', 'item' => route('solutions.business-operating-system')],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>
 @endpush
 
 @section('content')
 <div class="lp">
-    <section class="lp-ph">
+
+    {{-- HERO: editorial, left-aligned; copy and actions sit in a row under the headline --}}
+    <section class="lp-sol-hero" aria-labelledby="sol-heading">
         <div class="lp-wrap">
-            <div class="lp-ph__inner">
-                <div class="lp-section__label" data-aos="fade-up">Solution</div>
-                <h1 class="lp-ph__h1" data-aos="fade-up" data-aos-delay="60">A Business Operating System <em>for Service Businesses</em></h1>
-                <p class="lp-ph__sub" data-aos="fade-up" data-aos-delay="120">useLuminii gives service businesses one connected flow for leads, quotes, jobs, invoicing, expenses, and reporting.</p>
-                <div class="lp-ph__breadcrumb" data-aos="fade-up" data-aos-delay="160">
-                    <a href="{{ url('/') }}">Home</a>
-                    <span>/</span>
-                    <span>Solutions</span>
+            <nav class="lp-sol-crumb" aria-label="Breadcrumb"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">/</span><span>Service businesses</span></nav>
+            <h1 id="sol-heading">Every job, from the first message<br><em>to the money in the bank.</em></h1>
+            <div class="lp-sol-hero__row">
+                <p>useLuminii is a business operating system for service businesses. Enquiries, quotes, jobs and invoices live in one place, so nothing falls between WhatsApp, a notebook and a spreadsheet.</p>
+                <div class="lp-sol-hero__actions">
+                    <div class="lp-sol-hero__buttons">
+                        <a href="{{ url('/') }}#booking" class="lp-sol-btn lp-sol-btn--solid">Get started</a>
+                        <a href="{{ route('pricing') }}" class="lp-sol-btn">See pricing</a>
+                    </div>
+                    <span class="lp-sol-hero__meta">From R999 a month. No setup fee.</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="lp-page">
+    @include('components.trusted')
+
+    {{-- LEAKS: sticky heading left, a week in timestamps right --}}
+    <section class="lp-sol-leak" aria-labelledby="leak-heading">
+        <div class="lp-wrap lp-sol-split">
+            <header class="lp-sol-split__intro">
+                <div class="lp-section__label">The problem</div>
+                <h2 id="leak-heading">Where the work<br><em>leaks out.</em></h2>
+                <p>Most service businesses don't lose jobs to a competitor. They lose them in the gaps between the tools they already use.</p>
+            </header>
+            <ol class="lp-sol-leak__list">
+                @foreach($leaks as [$when, $what])
+                <li><time>{{ $when }}</time><p>{{ $what }}</p></li>
+                @endforeach
+            </ol>
+        </div>
+    </section>
+
+    {{-- TRAIL: one job through the product. Steps are tabs; the window shows the real screen. --}}
+    <section class="lp-sol-trail" aria-labelledby="trail-heading" data-sol-trail>
         <div class="lp-wrap">
-            <div class="lp-page__section">
-                <div class="lp-page__grid">
-                    <div>
-                        <div class="lp-page__eyebrow">Category Positioning</div>
-                        <p class="lp-page__lead">This is not a basic CRM or a thin service layer. useLuminii is designed as the system that connects how service companies actually operate day to day.</p>
-                        <div class="lp-page__links">
-                            <a href="{{ route('features') }}" class="lp-page__link-chip">Explore features</a>
-                            <a href="{{ route('pricing') }}" class="lp-page__link-chip">View pricing</a>
-                            <a href="{{ route('contact.page') }}" class="lp-page__link-chip">Book a Demo</a>
+            <header class="lp-sol-trail__intro">
+                <div>
+                    <div class="lp-section__label">How it works</div>
+                    <h2 id="trail-heading">One record,<br><em>start to finish.</em></h2>
+                </div>
+                <p>Follow one job through useLuminii. Each step starts from the last, so nothing is typed twice and nothing goes missing.</p>
+            </header>
+            <div class="lp-sol-trail__body">
+                <div class="lp-sol-trail__steps" role="tablist" aria-label="One job, step by step">
+                    @foreach($trail as $key => [$stage, $icon, $title, $line, $screen])
+                    <button type="button" class="lp-sol-trail__step{{ $loop->first ? ' is-active' : '' }}" role="tab" id="trail-tab-{{ $key }}" aria-controls="trail-panel-{{ $key }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? '0' : '-1' }}" data-trail-tab="{{ $key }}">
+                        <span class="lp-sol-trail__stage"><span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>{{ $stage }}</span>
+                        <strong>{{ $title }}</strong>
+                        <span class="lp-sol-trail__line">{{ $line }}</span>
+                    </button>
+                    @endforeach
+                </div>
+                <div class="lp-backdrop">
+                <figure class="lp-sol-trail__window">
+                    <div class="lp-pf-window__bar"><span class="lp-pf-wordmark">use<strong>Luminii</strong></span><span>Workspace / <b data-trail-crumb>{{ reset($trail)[4] }}</b></span><span class="lp-pf-avatar">TN</span></div>
+                    <div class="lp-sol-trail__screens">
+                        @foreach($trail as $key => [$stage, $icon, $title, $line, $screen])
+                        <div class="lp-pf-screen lp-sol-trail__screen{{ $loop->first ? ' is-active' : '' }}" role="tabpanel" id="trail-panel-{{ $key }}" aria-labelledby="trail-tab-{{ $key }}" data-trail-panel="{{ $key }}" data-crumb="{{ $screen }}"@unless($loop->first) hidden @endunless>
+                            @include('components.partials.platform-screen', ['key' => $key, 'view' => ['title' => $screen, 'icon' => $icon]])
                         </div>
+                        @endforeach
                     </div>
-                    <div class="lp-page__visual">
-                        <div class="lp-page__visual-head">
-                            <div class="lp-page__visual-title">What this category means</div>
-                            <div class="lp-page__visual-badge">Operational clarity</div>
-                        </div>
-                        <div class="lp-page__visual-rows">
-                            <div class="lp-page__visual-row">
-                                <div class="lp-page__visual-icon"><i class="ph ph-user-gear"></i></div>
-                                <div>
-                                    <strong>Built for service business owners</strong>
-                                    <span>Designed for businesses that need clearer control instead of more admin.</span>
-                                </div>
-                                <div class="lp-page__pill lp-page__pill--gold">Focused</div>
-                            </div>
-                            <div class="lp-page__visual-row">
-                                <div class="lp-page__visual-icon"><i class="ph ph-chat-circle-dots"></i></div>
-                                <div>
-                                    <strong>Replaces fragmentation</strong>
-                                    <span>Created for operations spread across WhatsApp, spreadsheets, paper, and memory.</span>
-                                </div>
-                                <div class="lp-page__pill lp-page__pill--navy">Unified</div>
-                            </div>
-                            <div class="lp-page__visual-row">
-                                <div class="lp-page__visual-icon"><i class="ph ph-graph"></i></div>
-                                <div>
-                                    <strong>Connects the commercial and operational flow</strong>
-                                    <span>Keeps leads, quoting, jobs, invoicing, expenses, and reporting linked.</span>
-                                </div>
-                                <div class="lp-page__pill lp-page__pill--teal">Connected</div>
-                            </div>
-                        </div>
-                    </div>
+                </figure>
                 </div>
             </div>
+            <div class="lp-sol-trail__foot">
+                <p>Illustrative preview, with a sample business and client.</p>
+                <a href="{{ route('features') }}">See every feature <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
 
-            <div class="lp-page__section">
-                <h2>Why Service Businesses <em>Become Chaotic</em></h2>
-                <p>Growth makes the gaps harder to ignore. More enquiries, more quotes, more jobs, more chasing, and more admin all hit at once. Owners end up carrying too much of the business in their heads because the process is not connected.</p>
-                <div class="lp-page__cards-3">
-                        <div class="lp-page__card">
-                            <h3>Demand increases pressure</h3>
-                            <p>More leads and jobs expose weak handoffs faster than small teams can patch them manually.</p>
-                        </div>
-                        <div class="lp-page__card">
-                            <h3>Admin expands silently</h3>
-                            <p>Owners often do not notice how much manual checking and chasing has become normal.</p>
-                        </div>
-                        <div class="lp-page__card">
-                            <h3>Visibility drops as complexity rises</h3>
-                            <p>The business grows, but control does not grow with it unless the workflow is connected.</p>
-                        </div>
+    {{-- SWAPS: what it replaces, as a two-column ledger --}}
+    <section class="lp-sol-swap" aria-labelledby="swap-heading">
+        <div class="lp-wrap lp-sol-split">
+            <header class="lp-sol-split__intro">
+                <div class="lp-section__label">What it replaces</div>
+                <h2 id="swap-heading">Fewer tools.<br><em>Less to remember.</em></h2>
+                <p>You don't need another app on top of the ones you have. useLuminii takes their place.</p>
+            </header>
+            <div class="lp-sol-swap__table" role="table" aria-label="What useLuminii replaces">
+                <div class="lp-sol-swap__head" role="row"><span role="columnheader">Instead of</span><span role="columnheader">You get</span></div>
+                @foreach($swaps as [$before, $after])
+                <div class="lp-sol-swap__row" role="row">
+                    <span role="cell" class="lp-sol-swap__before">{{ $before }}</span>
+                    <span role="cell" class="lp-sol-swap__after"><i class="ph ph-arrow-right" aria-hidden="true"></i>{{ $after }}</span>
                 </div>
+                @endforeach
             </div>
+        </div>
+    </section>
 
-            <div class="lp-page__section">
-                <h2>Why Disconnected <em>Tools Fail</em></h2>
-                <p>One tool may hold leads, another handles billing, another lives in the team chat, and some information never leaves the owner's phone. That creates delays, missed follow-ups, duplicate effort, and weak visibility. The problem is the missing flow between them.</p>
-                <div class="lp-page__compare">
-                    <div class="lp-page__compare-grid">
-                        <div class="lp-page__compare-block lp-page__compare-block--soft">
-                            <h3>Disconnected stack</h3>
-                            <p>Separate tools create separate truths, forcing the owner or admin team to glue the business together manually.</p>
-                        </div>
-                        <div class="lp-page__compare-block lp-page__compare-block--strong">
-                            <h3>Connected operating system</h3>
-                            <p>The workflow continues from one stage to the next, reducing re-entry, missed details, and hidden bottlenecks.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    {{-- FIT: the industries the flow suits today --}}
+    <section class="lp-sol-fit" aria-labelledby="fit-heading">
+        <div class="lp-wrap">
+            <header class="lp-sol-fit__intro">
+                <div class="lp-section__label">Who it's for</div>
+                <h2 id="fit-heading">Built for businesses that<br><em>live on their enquiries.</em></h2>
+            </header>
+            <ul class="lp-sol-fit__grid">
+                @foreach($fits as $i => [$name, $line])
+                <li>
+                    <span class="lp-sol-fit__num">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                    <strong>{{ $name }}</strong>
+                    <p>{{ $line }}</p>
+                </li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
 
-            <div class="lp-page__section">
-                <h2>The useLuminii <em>Operating Flow</em></h2>
-                <div class="lp-page__rail">
-                    <div class="lp-page__rail-head">
-                        <div>
-                            <h3>One operational spine</h3>
-                            <p>The system is valuable because each stage feeds the next instead of restarting it.</p>
-                        </div>
-                        <div class="lp-page__pill lp-page__pill--gold">End-to-end</div>
-                    </div>
-                    <div class="lp-page__rail-steps">
-                        <div class="lp-page__rail-step">
-                            <div class="lp-page__rail-num">1</div>
-                            <div>
-                                <strong>Lead to Response</strong>
-                                <span>Capture website and inbound enquiries clearly and keep response activity visible.</span>
-                            </div>
-                        </div>
-                        <div class="lp-page__rail-step">
-                            <div class="lp-page__rail-num">2</div>
-                            <div>
-                                <strong>Response to Quote</strong>
-                                <span>Move customers into a clear quoting process without losing service context.</span>
-                            </div>
-                        </div>
-                        <div class="lp-page__rail-step">
-                            <div class="lp-page__rail-num">3</div>
-                            <div>
-                                <strong>Quote to Job</strong>
-                                <span>Turn approved work into scheduled, assigned, trackable operations.</span>
-                            </div>
-                        </div>
-                        <div class="lp-page__rail-step">
-                            <div class="lp-page__rail-num">4</div>
-                            <div>
-                                <strong>Job to Financial Control</strong>
-                                <span>Link work completion to invoicing, expenses, records, and reporting.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>How the Owner <em>Gets Control</em></h2>
-                <p>Control does not come from having more dashboards. It comes from having one connected system where the owner can see the next operational step, the current bottleneck, and the financial effect of what the team is doing.</p>
-                <div class="lp-page__metrics">
-                    <div class="lp-page__metrics-grid">
-                        <div class="lp-page__metric">
-                            <div class="lp-page__metric-value">Clear</div>
-                            <strong>What is waiting</strong>
-                            <span>See leads, quotes, and jobs that need action before they become hidden problems.</span>
-                        </div>
-                        <div class="lp-page__metric">
-                            <div class="lp-page__metric-value">Live</div>
-                            <strong>What is moving</strong>
-                            <span>Track which work is active, assigned, completed, billed, or still stuck in handoff.</span>
-                        </div>
-                        <div class="lp-page__metric">
-                            <div class="lp-page__metric-value">Visible</div>
-                            <strong>Where money is going</strong>
-                            <span>Keep invoicing, expenses, and reporting closer to the operational work that drives them.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                    <h2>Who <em>It Is For</em></h2>
-                    <p>useLuminii is for service business owners, founder-led companies, and operations-heavy teams tired of piecing the business together through chat threads, inboxes, spreadsheets, and manual follow-ups.</p>
-                <div class="lp-page__mini-grid">
-                    <div class="lp-page__mini">
-                        <strong>Founder-led businesses</strong>
-                        <span>Where the owner is still carrying too much coordination and operational memory.</span>
-                    </div>
-                    <div class="lp-page__mini">
-                        <strong>Local service companies</strong>
-                        <span>Where enquiries, quoting, scheduling, and invoicing need tighter day-to-day control.</span>
-                    </div>
-                    <div class="lp-page__mini">
-                        <strong>Operations-heavy teams</strong>
-                        <span>Where field work, admin work, and financial follow-through need to stay aligned.</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lp-page__section">
-                <h2>What <em>It Replaces</em></h2>
-                <p>It reduces scattered admin, disconnected CRM tools, manual handoffs, and fragile memory-based operations. It gives the business a more reliable system for how work moves from enquiry to control.</p>
-            </div>
-
-            <div class="lp-page__section">
-                <div class="lp-page__card">
-                    <div class="lp-page__eyebrow">Before and After</div>
-                    <h2>See the difference <em>in one flow</em></h2>
-                    <div class="lp-page__compare-grid">
-                        <div class="lp-page__compare-block lp-page__compare-block--soft">
-                            <h3>Before</h3>
-                            <p>Leads are missed, quotes are slow, jobs are hard to track, and owners carry too much of the process manually.</p>
-                        </div>
-                        <div class="lp-page__compare-block lp-page__compare-block--strong">
-                            <h3>After</h3>
-                            <p>The business runs through one connected flow, making follow-up, execution, billing, and reporting easier to control.</p>
-                        </div>
-                    </div>
-                    <div class="lp-page__links">
-                        <a href="{{ route('features') }}" class="lp-page__link-chip">Explore features</a>
-                        <a href="{{ route('pricing') }}" class="lp-page__link-chip">View pricing</a>
-                        <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--primary lp-btn--sm">Book a Demo</a>
-                    </div>
-                </div>
-            </div>
+    {{-- WORKS WITH: plain list, no borrowed logos --}}
+    <section class="lp-sol-works" aria-labelledby="works-heading">
+        <div class="lp-wrap lp-sol-split">
+            <header class="lp-sol-split__intro">
+                <div class="lp-section__label">Works with</div>
+                <h2 id="works-heading">Fits around<br><em>your tools.</em></h2>
+            </header>
+            <ul class="lp-sol-works__list">
+                @foreach($integrations as [$icon, $name, $line])
+                <li><i class="ph {{ $icon }}" aria-hidden="true"></i><strong>{{ $name }}</strong><p>{{ $line }}</p></li>
+                @endforeach
+            </ul>
         </div>
     </section>
 
     @include('components.cta')
 </div>
 @endsection
+
+@push('body-scripts')
+<script>
+// How it works: steps are tabs (click, or arrow keys) that swap the product screen.
+(function () {
+    var root = document.querySelector('[data-sol-trail]');
+    if (!root) return;
+    var tabs = [].slice.call(root.querySelectorAll('[data-trail-tab]'));
+    var crumb = root.querySelector('[data-trail-crumb]');
+    function show(tab, focus) {
+        tabs.forEach(function (t) {
+            var on = t === tab;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            panel.hidden = !on;
+            panel.classList.toggle('is-active', on);
+            if (on && crumb) crumb.textContent = panel.getAttribute('data-crumb');
+        });
+        if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t); });
+        t.addEventListener('keydown', function (e) {
+            var n = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+            if (!n) return;
+            e.preventDefault();
+            show(tabs[(i + n + tabs.length) % tabs.length], true);
+        });
+    });
+})();
+</script>
+@endpush

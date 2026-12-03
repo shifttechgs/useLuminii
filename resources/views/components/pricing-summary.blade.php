@@ -1,7 +1,7 @@
 @php
     // Plan lines are taken from the FAQ answer "Which plan should I choose?"
     $plans = [
-        ['name' => 'Starter', 'line' => 'Website, enquiry capture and basic CRM.',              'from' => '', 'price' => 'R999', 'unit' => '/month, flat'],
+        ['name' => 'Starter', 'line' => 'Lead capture form, WhatsApp and basic CRM.',              'from' => '', 'price' => 'R999', 'unit' => '/month, flat'],
         ['name' => 'Business', 'line' => 'Adds quotes, jobs, invoices and reports.', 'from' => 'from', 'price' => 'R1,799', 'unit' => '/month, 3 users'],
     ];
 @endphp
@@ -15,7 +15,7 @@
                 <div class="lp-section__label">Pricing</div>
                 <h2 id="cost-heading">Built around your business. <em>Priced clearly.</em></h2>
             </div>
-            <p class="lp-cost__setup">Standard setup is included with Starter. Setup for other plans depends on your requirements and billing option.</p>
+            <p class="lp-cost__setup">No setup fees on any plan. Every plan includes a free setup call.</p>
         </header>
 
         <ul class="lp-cost__ledger">
@@ -39,7 +39,7 @@
         <p class="lp-cost__scale">Larger operation? <a href="{{ url('/') }}?plan=scale#booking">Let's scope it <i class="ph ph-arrow-right" aria-hidden="true"></i></a></p>
 
         <div class="lp-cost__actions">
-            <a href="{{ url('/') }}#booking" class="lp-cost__primary">Book a demo <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            <a href="{{ url('/') }}#booking" class="lp-cost__primary">Get started <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
             <a href="{{ route('pricing') }}" class="lp-cost__secondary">View full pricing <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </div>
     </div>

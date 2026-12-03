@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var submitBtn = form.querySelector('button[type="submit"]');
         var initialLabel = submitBtn ? submitBtn.querySelector('.lp-demo__submit-label, .lp-cta__submit-label') : null;
-        var idleText = initialLabel ? initialLabel.textContent : (submitBtn ? submitBtn.textContent.trim() : 'Book a Demo');
+        var idleText = initialLabel ? initialLabel.textContent : (submitBtn ? submitBtn.textContent.trim() : 'Get started');
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
@@ -482,6 +482,138 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.querySelectorAll('.lp-demo__form, .lp-cta__form').forEach(function (form) {
         bindBookingForm(form);
+    });
+})();
+</script>
+
+<script>
+// Frame lines: start faded under the hero and draw down the page as you scroll.
+(function () {
+    var lp = document.querySelector('.lp:not(.lp--personal)');
+    if (!lp) return;
+    var hero = lp.querySelector('.lp-fh, .lp-sol-hero, .lp-ph, .lp-rates');
+  // start below the logo strip when it follows the hero, so the lines never cross the logos
+  if (hero && hero.nextElementSibling && hero.nextElementSibling.matches('.lp-trust')) hero = hero.nextElementSibling;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ticking = false;
+    function update() {
+        ticking = false;
+        var top = lp.getBoundingClientRect().top + window.scrollY;
+        var start = hero ? hero.getBoundingClientRect().bottom + window.scrollY - top : 0;
+        lp.style.setProperty('--frame-start', Math.round(start) + 'px');
+        if (still) return; // full length, no drawing
+        var end = window.scrollY + window.innerHeight * 0.9 - top;
+        lp.style.setProperty('--frame-end', Math.round(Math.max(end, start + 360)) + 'px');
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request);
+    update();
+})();
+</script>
+
+<script>
+// Scroll reveal. Heroes, the logo strip and sections with their own motion are left alone;
+// AOS pages (old templates) are skipped so nothing animates twice.
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.querySelector('[data-aos]')) return;
+    var skip = '.lp-fh, .lp-sol-hero, .lp-ph, .lp-trust, .lp-gap, .lp-workflow, .lp-setup';
+    var items = '.lp-sol-leak__list > li, .lp-sol-fit__grid > li, .lp-sol-works__list > li, .lp-sol-swap__row, .lp-every__list > li, .lp-rates__plans > article, .lp-cost__ledger > li, .lp-pfaq__list > .lp-faq-item, .lp-sol-trail__steps > .lp-sol-trail__step, .lp-paths__index > li, .lp-voices__supporting > figure, .lp-questions__list > .lp-questions__item';
+    // sections with their own motion: only their intro fades up
+    var intros = '.lp-gap__intro, .lp-workflow__intro, .lp-setup__intro';
+    var targets = [];
+    function tag(el, depth) {
+        if (depth > 4 || !el.querySelector(items)) { targets.push([el, 0]); return; }
+        var n = 0;
+        [].forEach.call(el.children, function (child) {
+            if (child.matches(items)) targets.push([child, n++]);
+            else tag(child, depth + 1);
+        });
+    }
+    document.querySelectorAll('.lp > section').forEach(function (section) {
+        if (section.matches('.lp-gap')) {
+            // Execution gap: intro lines in turn, then the four rail steps, then the docket.
+            // Scenes switch by opacity while pinned, so the scenes box is revealed as one piece;
+            // unpinned (mobile), each scene fades up on its own.
+            var gi = 0;
+            section.querySelectorAll('.lp-gap__intro > *').forEach(function (el, i) { targets.push([el, i]); });
+            section.querySelectorAll('.lp-gap__rail > li').forEach(function (el) { targets.push([el, gi++]); });
+            if (window.matchMedia('(min-width: 901px) and (min-height: 640px)').matches) {
+                var box = section.querySelector('.lp-gap__scenes'); if (box) targets.push([box, gi]);
+            } else {
+                section.querySelectorAll('.lp-gap__scene').forEach(function (el) { targets.push([el, 0]); });
+            }
+            return;
+        }
+        if (section.matches(skip)) { var intro = section.querySelector(intros); if (intro) targets.push([intro, 0]); return; }
+        var wrap = section.querySelector(':scope > .lp-wrap');
+        if (wrap) [].forEach.call(wrap.children, function (child) { tag(child, 0); });
+    });
+    // Reveal anything that has reached 92% down the screen, or that is already above it
+    // (a jump link can skip past a section; it must not stay hidden).
+    var pending = [];
+    targets.forEach(function (t) {
+        var el = t[0];
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // on screen at load: just show
+        el.classList.add('lp-rv');
+        el.style.setProperty('--rv-i', Math.min(t[1], 8));
+        pending.push(el);
+    });
+    var ticking = false;
+    function check() {
+        ticking = false;
+        var line = window.innerHeight * 0.92;
+        pending = pending.filter(function (el) {
+            if (el.getBoundingClientRect().top > line) return true;
+            el.classList.add('is-in');
+            // once in, hand the element back to its own styles (hover transitions, dimming)
+            var wait = 900 + (parseFloat(el.style.getPropertyValue('--rv-i')) || 0) * 70;
+            setTimeout(function () { el.classList.remove('lp-rv', 'is-in'); el.style.removeProperty('--rv-i'); }, wait);
+            return false;
+        });
+        if (!pending.length) { window.removeEventListener('scroll', request); window.removeEventListener('resize', request); }
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    check();
+})();
+</script>
+
+<script>
+// FAQ: open on hover (mouse devices only; touch and keyboard keep click/Enter).
+// Works for the homepage <details> list and the pricing button accordion.
+(function () {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var timer, lastHover = 0;
+    // keep the hovered question still while the one above it collapses
+    function hold(el) {
+        var top = el.getBoundingClientRect().top, end = performance.now() + 550;
+        (function step() {
+            var d = el.getBoundingClientRect().top - top;
+            if (Math.abs(d) > .5) window.scrollBy({ top: d, behavior: 'instant' }); // instant: the page has smooth scroll on
+            if (performance.now() < end) requestAnimationFrame(step);
+        })();
+    }
+    function isOpen(item) { return item.tagName === 'DETAILS' ? item.open : item.classList.contains('open'); }
+    function open(item) {
+        if (isOpen(item)) return;
+        lastHover = Date.now();
+        hold(item);
+        if (item.tagName === 'DETAILS') { item.open = true; return; } // name= closes the others
+        var btn = item.querySelector('.lp-faq-btn');
+        if (btn) btn.click();
+    }
+    document.querySelectorAll('.lp-questions__item, .lp-faq-item').forEach(function (item) {
+        item.addEventListener('mouseenter', function () { clearTimeout(timer); timer = setTimeout(function () { open(item); }, 120); });
+        item.addEventListener('mouseleave', function () { clearTimeout(timer); });
+        var trigger = item.querySelector('summary, .lp-faq-btn');
+        if (trigger) trigger.addEventListener('click', function (e) {
+            // a reflex click straight after hover opened it should not close it again
+            if (e.isTrusted && Date.now() - lastHover < 1000 && isOpen(item)) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
     });
 })();
 </script>

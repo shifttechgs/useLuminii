@@ -10,7 +10,7 @@
     </span>
 
     <p class="lp-done__eyebrow">Demo request received</p>
-    <h3 class="lp-done__title">Thanks<span data-done-name>{{ !empty($first) ? ', ' . $first : '' }}</span>. Your demo request is in.</h3>
+    <h3 class="lp-done__title">Thanks<span data-done-name>{{ !empty($first) ? ', ' . $first : '' }}</span>. You're on your way.</h3>
     <p class="lp-done__lead">
         We'll be in touch<span data-done-email-wrap @if(empty($email)) hidden @endif> at <strong data-done-email>{{ $email ?? '' }}</strong></span> to arrange a time that suits you.
     </p>

@@ -62,7 +62,7 @@
     width: 240px;
     height: 240px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(245,197,66,0.22) 0%, rgba(245,197,66,0) 70%);
+    background: radial-gradient(circle, rgba(255,204,0,0.22) 0%, rgba(255,204,0,0) 70%);
     pointer-events: none;
 }
 .lp-ph__mini-grid {
@@ -130,8 +130,7 @@
     font-family: var(--font-display);
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: #647082;
     margin-bottom: 16px;
 }
@@ -140,7 +139,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #F5C542;
+    background: #FFCC00;
     display: inline-block;
 }
 .lp-page__lead {
@@ -199,8 +198,7 @@
     font-family: var(--font-display);
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     margin-bottom: 16px;
 }
 .lp-page__stack-items {
@@ -395,7 +393,7 @@
     white-space: nowrap;
 }
 .lp-page__pill--gold {
-    background: rgba(245,197,66,0.18);
+    background: rgba(255,204,0,0.18);
     color: #8A6400;
 }
 .lp-page__pill--teal {
@@ -469,7 +467,7 @@
     width: 42px;
     height: 42px;
     border-radius: 14px;
-    background: #F5C542;
+    background: #FFCC00;
     color: #081D3A;
     font-family: var(--font-display);
     font-size: 16px;
@@ -634,7 +632,7 @@
 .lp-page__note {
     font-size: 14px;
     color: #647082;
-    border-left: 3px solid #F5C542;
+    border-left: 3px solid #FFCC00;
     padding-left: 14px;
 }
 .lp-page__list {
@@ -659,7 +657,7 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #F5C542;
+    background: #FFCC00;
     position: absolute;
     left: 0;
     top: 10px;

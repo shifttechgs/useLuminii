@@ -3,16 +3,17 @@
 @php
     // Pricing questions: rendered below and published as FAQPage structured data.
     $pricingFaqs = [
-        ['q' => 'Is the setup fee always required on Business?', 'a' => 'It depends on what you need. New website and implementation scope can affect the setup fee. If you commit to an annual plan, the setup fee is waived.'],
+        ['q' => 'Is there a setup fee?', 'a' => 'No. Neither plan has a setup fee, monthly or annual. Every plan includes a free setup call: we get your lead form live on your website, connect WhatsApp and bring in your client list with you.'],
         ['q' => 'What counts as a user on the Business plan?', 'a' => 'A user is anyone who logs into the system to manage jobs, quotes, clients, or operations. Business includes 3 users; each extra user is R299 per month (R249 on annual billing). Client portal access does not count as a paid user seat.'],
+        ['q' => 'Do I need a website?', 'a' => 'No. You get a lead capture form to add to your existing website, plus a hosted form link and QR code you can share on WhatsApp, Google or social media. If you want a new website, ShiftTech, our design studio, builds custom sites, quoted per project, and your form plugs straight in.'],
         ['q' => 'Can I start on Starter and upgrade later?', 'a' => 'Yes. Many businesses start on Starter, then upgrade to Business once they are ready to connect the full operating flow.'],
-        ['q' => 'How does annual billing work?', 'a' => 'Annual plans are billed upfront for 10 months, giving you 2 months free. On Business, the setup fee is also waived when you pay annually.'],
-        ['q' => 'What about larger operations?', 'a' => 'For multiple teams, locations or high job volumes, pricing depends on team size, number of locations, and integration scope. We provide a custom proposal after a scoping call.'],
+        ['q' => 'How does annual billing work?', 'a' => 'You pay for 10 months upfront and get 12, so 2 months are free: R9,990 a year for Starter, R17,990 for Business. Monthly plans have no lock-in and cancel with 30 days notice.'],
+        ['q' => 'What if I need custom workflows?', 'a' => 'For custom workflows and integrations, or for multiple teams, locations or high job volumes, we start with a call to scope what you need, then send you a written proposal.'],
     ];
 @endphp
 
 @section('title', 'Pricing - useLuminii for Service Businesses in South Africa')
-@section('description', 'Simple, transparent pricing for service businesses. Starter R999/month flat, or Business from R1,799/month with 3 users. Annual billing saves 2 months.')
+@section('description', 'Simple, transparent pricing for service businesses. Starter R999/month flat, or Business from R1,799/month with 3 users. No setup fees. Annual billing saves 2 months.')
 @section('keywords', 'CRM pricing South Africa, service business software cost, job management software pricing, useLuminii pricing, CRM for contractors price')
 @section('og_title', 'useLuminii Pricing - Transparent Plans for Service Businesses')
 @section('og_description', 'Starter R999/mo flat, or Business from R1,799/mo with 3 users included. One operating system for service businesses.')
@@ -36,10 +37,10 @@
             'offers' => [
                 ['@type' => 'Offer', 'name' => 'Starter', 'price' => '999', 'priceCurrency' => 'ZAR',
                  'priceSpecification' => $monthly('999', 'per month, flat'),
-                 'description' => 'For solo operators: website, AI receptionist, lead capture, basic CRM and WhatsApp connection. Standard build included. Annual billing R833/month.'],
+                 'description' => 'For solo operators: lead capture form with a shareable link, basic CRM and WhatsApp connection. No setup fee, free setup call. Annual billing R833/month.'],
                 ['@type' => 'Offer', 'name' => 'Business', 'price' => '1799', 'priceCurrency' => 'ZAR',
                  'priceSpecification' => $monthly('1799', 'per month, 3 users included; R299 per extra user'),
-                 'description' => 'Everything in Starter plus full CRM, pipeline, quoting, job scheduling, invoicing, expenses and reports. 3 users included, R299 per extra user. Annual billing R1,499/month.'],
+                 'description' => 'Everything in Starter plus full CRM, pipeline, quoting, job scheduling, invoicing, expenses and reports. 3 users included, R299 per extra user. No setup fee, free setup call. Annual billing R1,499/month.'],
             ],
         ],
     ];
@@ -59,78 +60,128 @@
 
 @section('content')
 <div class="lp">
-    <section class="lp-ph">
-        <div class="lp-wrap">
-            <div class="lp-ph__inner">
-                <div class="lp-section__label" data-aos="fade-up">Pricing</div>
-                <h1 class="lp-ph__h1" data-aos="fade-up" data-aos-delay="60">Transparent pricing.<br><em>No surprises.</em></h1>
-                <p class="lp-ph__sub" data-aos="fade-up" data-aos-delay="120">Choose the operating flow that fits your stage, then book a demo and we will assess what your business needs.</p>
-                <div class="lp-ph__breadcrumb" data-aos="fade-up" data-aos-delay="160">
-                    <a href="{{ url('/') }}">Home</a>
-                    <span>/</span>
-                    <span>Pricing</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
     @include('components.business-pricing')
 
-    <section class="lp-section lp-section--white" id="included">
+    {{-- logos straight under the plans, as under the homepage hero --}}
+    @include('components.trusted')
+
+    @php
+        // Compare table, grouped by the same flow the homepage tells: enquiry → quote → job → invoice.
+        // true = included, false = not included, string = the plan's specific answer.
+        $compare = [
+            'Enquiry' => [
+                ['Lead capture form for your website', true, true],
+                ['Shareable form link and QR code', true, true],
+                ['New custom website', 'Via ShiftTech', 'Via ShiftTech'],
+                ['WhatsApp connected', true, true],
+                ['Client records', 'Basic CRM', 'Full CRM and deal pipeline'],
+                ['Leads and clients', 'Unlimited', 'Unlimited'],
+            ],
+            'Quote' => [
+                ['Quote and proposal builder', false, true],
+            ],
+            'Job' => [
+                ['Job scheduling', false, true],
+                ['Team users', 'Solo operator', '3 included, more per seat'],
+            ],
+            'Invoice' => [
+                ['Invoicing and expenses', false, true],
+                ['Quotes, jobs and invoices', false, 'Unlimited'],
+            ],
+            'Reports' => [
+                ['Business reports', false, true],
+            ],
+            'Setup and support' => [
+                ['Setup fee', 'None', 'None'],
+                ['Free setup call', true, true],
+                ['Your data brought across', true, true],
+                ['Onboarding', 'Standard', 'Priority, with ongoing support'],
+            ],
+        ];
+        $everyPlan = [
+            ['A free setup call', 'We get your form live, connect WhatsApp and bring in your client list with you.'],
+            ['No setup fee', 'On any plan, monthly or annual.'],
+            ['WhatsApp connected', 'You stay reachable on the channel your clients already use.'],
+            ['Your data brought across', 'Clients and records imported from spreadsheets, Xero or QuickBooks.'],
+            ['Real people to help', 'On your setup call and whenever your team gets stuck, not a help-centre link.'],
+            ['No lock-in', 'Monthly plans cancel with 30 days notice. Annual is paid upfront, 2 months free.'],
+        ];
+    @endphp
+
+    {{-- COMPARE: a real table; the plan header sticks while the rows scroll --}}
+    <section class="lp-compare" id="compare" aria-labelledby="compare-heading">
         <div class="lp-wrap">
-            <div class="lp-section__header lp-section__header--center">
-                <div class="lp-section__label" data-aos="fade-up">Every Plan</div>
-                <h2 class="lp-section__h2" data-aos="fade-up" data-aos-delay="60">What's always <em>included.</em></h2>
-            </div>
-            <div class="lp-pi__grid" data-aos="fade-up" data-aos-delay="100">
-                <div class="lp-pi__item">
-                    <i class="ph ph-shield-check lp-pi__icon"></i>
-                    <div class="lp-pi__title">Initial audit</div>
-                    <p class="lp-pi__desc">We map your workflow before we build anything. No guesswork.</p>
-                </div>
-                <div class="lp-pi__item">
-                    <i class="ph ph-rocket lp-pi__icon"></i>
-                    <div class="lp-pi__title">Live in 48 hours</div>
-                    <p class="lp-pi__desc">Full setup, data migration, and team training before go-live.</p>
-                </div>
-                <div class="lp-pi__item">
-                    <i class="ph ph-whatsapp-logo lp-pi__icon"></i>
-                    <div class="lp-pi__title">WhatsApp connected</div>
-                    <p class="lp-pi__desc">Your business stays reachable on the channel your clients already use.</p>
-                </div>
-                <div class="lp-pi__item">
-                    <i class="ph ph-prohibit lp-pi__icon"></i>
-                    <div class="lp-pi__title">No contracts</div>
-                    <p class="lp-pi__desc">Month-to-month. Cancel with 30 days notice and no long-term lock-in.</p>
-                </div>
-                <div class="lp-pi__item">
-                    <i class="ph ph-arrow-square-in lp-pi__icon"></i>
-                    <div class="lp-pi__title">Data migration</div>
-                    <p class="lp-pi__desc">We import from spreadsheets, Xero, QuickBooks, or any system.</p>
-                </div>
-                <div class="lp-pi__item">
-                    <i class="ph ph-headset lp-pi__icon"></i>
-                    <div class="lp-pi__title">Onboarding support</div>
-                    <p class="lp-pi__desc">Dedicated onboarding session for you and every team member.</p>
-                </div>
-            </div>
+            <header class="lp-compare__intro">
+                <div class="lp-section__label">Compare plans</div>
+                <h2 id="compare-heading">From the first enquiry<br><em>to the paid invoice.</em></h2>
+            </header>
+            <table class="lp-compare__table">
+                <caption class="sr-only">Starter and Business plans compared, stage by stage</caption>
+                <colgroup><col><col><col></colgroup>
+                <thead>
+                    <tr>
+                        <td></td>
+                        <th scope="col"><span>Starter</span><a href="{{ url('/') }}?plan=starter#booking">Get started</a></th>
+                        <th scope="col" class="is-pick"><span>Business</span><a href="{{ url('/') }}?plan=business#booking">Get started</a></th>
+                    </tr>
+                </thead>
+                @foreach($compare as $group => $rows)
+                <tbody>
+                    <tr class="lp-compare__group"><th scope="rowgroup" colspan="3">{{ $group }}</th></tr>
+                    @foreach($rows as [$label, $starter, $business])
+                    <tr>
+                        <th scope="row">{{ $label }}</th>
+                        @foreach([$starter, $business] as $i => $cell)
+                        <td class="{{ $i === 1 ? 'is-pick' : '' }}">
+                            @if($cell === true)<i class="ph ph-check" aria-hidden="true"></i><span class="sr-only">Included</span>
+                            @elseif($cell === false)<span class="lp-compare__no" aria-hidden="true"></span><span class="sr-only">Not included</span>
+                            @elseif(is_array($cell))<span data-compare-setup data-annual="{{ $cell['annual'] }}" data-monthly="{{ $cell['monthly'] }}">{{ $cell['annual'] }}</span>
+                            @else{{ $cell }}@endif
+                        </td>
+                        @endforeach
+                    </tr>
+                    @endforeach
+                </tbody>
+                @endforeach
+            </table>
         </div>
     </section>
 
-    <section class="lp-section lp-section--gray" id="pricing-faq">
-        <div class="lp-wrap" style="max-width:720px;">
-            <div class="lp-section__header lp-section__header--center">
-                <div class="lp-section__label" data-aos="fade-up">Questions</div>
-                <h2 class="lp-section__h2" data-aos="fade-up" data-aos-delay="60">Pricing questions <em>answered.</em></h2>
-            </div>
-            <div class="lp-faq__list" data-aos="fade-up" data-aos-delay="80">
-                @foreach($pricingFaqs as $faq)
+    {{-- EVERY PLAN: a numbered list, no icon tiles --}}
+    <section class="lp-every" id="included" aria-labelledby="every-heading">
+        <div class="lp-wrap lp-every__grid">
+            <header>
+                <div class="lp-section__label">Every plan</div>
+                <h2 id="every-heading">What's always<br><em>included.</em></h2>
+            </header>
+            <ol class="lp-every__list">
+                @foreach($everyPlan as $i => [$title, $line])
+                <li>
+                    <span class="lp-every__num">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                    <strong>{{ $title }}</strong>
+                    <p>{{ $line }}</p>
+                </li>
+                @endforeach
+            </ol>
+        </div>
+    </section>
+
+    {{-- FAQ: heading left (sticky), questions right, like "Let's talk" --}}
+    <section class="lp-pfaq" id="pricing-faq" aria-labelledby="pfaq-heading">
+        <div class="lp-wrap lp-pfaq__grid">
+            <header class="lp-pfaq__intro">
+                <div class="lp-section__label">Questions</div>
+                <h2 id="pfaq-heading">Pricing questions,<br><em>answered.</em></h2>
+                <p>Something else? <a href="{{ url('/') }}#booking">Ask us directly</a>.</p>
+            </header>
+            <div class="lp-pfaq__list">
+                @foreach($pricingFaqs as $i => $faq)
                 <div class="lp-faq-item">
-                    <button class="lp-faq-btn" aria-expanded="false">
+                    <button class="lp-faq-btn" aria-expanded="false" aria-controls="pfaq-{{ $i }}">
                         <span>{{ $faq['q'] }}</span>
-                        <span class="lp-faq-icon"><i class="ph ph-plus"></i></span>
+                        <span class="lp-faq-icon" aria-hidden="true"><i class="ph ph-plus"></i></span>
                     </button>
-                    <div class="lp-faq-body">
+                    <div class="lp-faq-body" id="pfaq-{{ $i }}">
                         <div class="lp-faq-body-inner">{{ $faq['a'] }}</div>
                     </div>
                 </div>
@@ -143,95 +194,6 @@
 </div>
 @endsection
 
-@push('head-styles')
-<style>
-.lp-ph {
-    background: #060F1E;
-    padding: 150px 0 80px;
-    text-align: center;
-    position: relative;
-}
-.lp-ph::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-}
-.lp-ph__inner { position: relative; z-index: 2; }
-.lp-ph__h1 em {
-    font-style: normal;
-    color: rgba(255,255,255,0.45);
-}
-.lp-ph__h1 {
-    font-family: var(--font-display);
-    font-size: clamp(36px, 5vw, 60px);
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-    color: #fff;
-    margin-bottom: 20px;
-}
-.lp-ph__sub {
-    font-size: 17px;
-    line-height: 1.65;
-    color: rgba(255,255,255,0.6);
-    max-width: 560px;
-    margin: 0 auto 28px;
-}
-.lp-ph__breadcrumb {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 500;
-    color: rgba(255,255,255,0.4);
-}
-.lp-ph__breadcrumb a {
-    color: rgba(255,255,255,0.55);
-    text-decoration: none;
-}
-.lp-ph__breadcrumb a:hover { color: #fff; }
-.lp-pi__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    max-width: 900px;
-    margin: 0 auto;
-}
-@media (max-width: 768px) { .lp-pi__grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .lp-pi__grid { grid-template-columns: 1fr; } }
-.lp-pi__item {
-    background: #fff;
-    border: 1px solid #E5EAF2;
-    border-radius: 16px;
-    padding: 24px;
-}
-.lp-pi__icon {
-    font-size: 24px;
-    color: #081D3A;
-    margin-bottom: 12px;
-    display: block;
-}
-.lp-pi__title {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 500;
-    color: #081D3A;
-    margin-bottom: 6px;
-}
-.lp-pi__desc {
-    font-size: 13px;
-    color: #647082;
-    line-height: 1.55;
-}
-.lp-section--white { background: #fff; }
-</style>
-@endpush
 
 @push('body-scripts')
 <script>

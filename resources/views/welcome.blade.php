@@ -5,12 +5,12 @@
 
     // Personal has no FAQ section; only Business shows questions (and their FAQPage data).
     $faqs = $isPersonal ? [] : [
-        ['q' => 'What happens in the demo?', 'a' => 'We walk through the platform from enquiry to invoice, discuss how your business currently works and help you identify the right plan and setup scope.'],
-        ['q' => 'How long does setup take?', 'a' => 'Timing depends on the workspace, data migration and connections your business needs. We agree the scope and timeline with you before the build, then guide your team through the handover.'],
-        ['q' => 'Can I bring my existing client data?', 'a' => 'We review your spreadsheets or current system with you and agree what can be brought into the new workspace. The migration requirements form part of your setup plan.'],
-        ['q' => 'Does my team need technical experience?', 'a' => 'No. We configure the workspace and train your team in plain language, using the jobs and tasks they work with every day.'],
-        ['q' => 'Which plan should I choose?', 'a' => 'Starter covers your website, enquiry capture and basic CRM for a solo operator. Business adds the full flow across quotes, jobs, invoices and reports, with 3 users included. Larger operations are scoped to their requirements. We can work through the choice during your demo.'],
-        ['q' => 'How do billing and setup fees work?', 'a' => 'You can choose monthly or annual billing, and annual gives you 2 months free. Standard setup is included with Starter. Business setup depends on build scope on monthly billing and is waived with annual billing. Larger operations are quoted for their requirements. Full plan details are on the Pricing page.'],
+        ['q' => 'What happens on the setup call?', 'a' => 'We get your lead form live on your website, connect WhatsApp and bring in your existing client list. The call is free on every plan.'],
+        ['q' => 'How long does setup take?', 'a' => 'Most of it happens on your free setup call. WhatsApp Business verification is done by Meta and can take a few days once your documents are in; your lead form and CRM work in the meantime.'],
+        ['q' => 'Can I bring my existing client data?', 'a' => 'Yes. Send us your spreadsheet or an export from your current system, and we bring your clients across as part of your setup.'],
+        ['q' => 'Does my team need technical experience?', 'a' => 'No. We set it up with you on the setup call and show your team how it works in plain language, using the jobs and tasks they handle every day.'],
+        ['q' => 'Which plan should I choose?', 'a' => 'Starter covers a lead capture form for your website, WhatsApp and a basic CRM for a solo operator. Business adds the full flow across quotes, jobs, invoices and reports, with 3 users included. Need custom workflows? We scope those with you on a call.'],
+        ['q' => 'Is there a setup fee?', 'a' => 'No, on any plan. Every plan includes a free setup call. Choose monthly or annual billing; annual gives you 2 months free. Custom workflows are quoted for their requirements. Full plan details are on the Pricing page.'],
     ];
 
     $faqSchema = [
@@ -83,7 +83,7 @@
                 'price' => '999',
                 'priceCurrency' => 'ZAR',
                 'priceSpecification' => $monthly('999', 'per month, flat'),
-                'description' => 'For solo operators: website, AI receptionist, lead capture, basic CRM and WhatsApp connection. Standard build included.',
+                'description' => 'For solo operators: lead capture form with a shareable link, basic CRM and WhatsApp connection. No setup fee, free setup call.',
             ],
             [
                 '@type' => 'Offer',
@@ -114,8 +114,8 @@
         @include('components.personal.builder')
     @else
         @include('components.hero')
+        @include('components.trusted')
         @include('components.pain')
-        @include('components.logos')
         @include('components.platform-showcase')
         @include('components.impact')
         @include('components.audience-paths')
@@ -171,61 +171,26 @@
         });
     })();
 
-    // Impact: circles drift together and figures roll in; hover re-rolls the figure (the ring sweep is CSS).
+    // The cost: recalculate as the sliders move.
     (function () {
-        var field = document.querySelector('[data-impact]');
-        if (!field || !('IntersectionObserver' in window)) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var items = field.querySelectorAll('[data-impact-item]');
-        field.classList.add('is-armed');
-
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                field.classList.add('is-in');
-                items.forEach(function (item) { item.classList.add('is-rolled'); });
-                io.disconnect();
+        var calc = document.querySelector('[data-calc]');
+        if (!calc) return;
+        var rand = function (n) { return 'R' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+        function update() {
+            var v = {};
+            calc.querySelectorAll('[data-calc-in]').forEach(function (i) { v[i.getAttribute('data-calc-in')] = Number(i.value); });
+            var month = v.enquiries * 4.33 * (v.missed / 100) * (1 / 3) * v.value;
+            calc.querySelector('[data-calc-out=enquiries]').textContent = v.enquiries;
+            calc.querySelector('[data-calc-out=value]').textContent = rand(v.value);
+            calc.querySelector('[data-calc-out=missed]').textContent = v.missed + '%';
+            calc.querySelector('[data-calc-total]').textContent = rand(month);
+            calc.querySelector('[data-calc-year]').textContent = rand(month * 12);
+            calc.querySelectorAll('input[type=range]').forEach(function (i) {
+                i.style.setProperty('--fill', ((i.value - i.min) / (i.max - i.min) * 100) + '%');
             });
-        }, { threshold: 0.35 });
-        io.observe(field);
-
-        // Scroll-out: once the cluster's top reaches 8% of the viewport, the circles
-        // drift apart and fade over the next 120% of its height. Scrolling back reverses it.
-        var wide = window.matchMedia('(min-width: 561px)');
-        var outTicking = false;
-        function updateOut() {
-            outTicking = false;
-            if (!wide.matches) { field.style.removeProperty('--out'); return; }
-            var r = field.getBoundingClientRect();
-            var out = (window.innerHeight * 0.08 - r.top) / (r.height * 1.2);
-            out = Math.max(0, Math.min(1, out));
-            field.style.setProperty('--out', (out * out * (3 - 2 * out)).toFixed(3)); // smoothstep
         }
-        function requestOut() {
-            if (outTicking) return;
-            outTicking = true;
-            requestAnimationFrame(updateOut);
-        }
-        window.addEventListener('scroll', requestOut, { passive: true });
-        window.addEventListener('resize', requestOut);
-        updateOut();
-
-        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-        items.forEach(function (item) {
-            var timer;
-            item.addEventListener('pointerenter', function () {
-                if (!field.classList.contains('is-in')) return;
-                clearTimeout(timer);
-                item.classList.add('is-rerolling');
-                item.classList.remove('is-rolled');
-                var reel = item.querySelector('.lp-impact__reel');
-                reel.style.transition = 'none';
-                void reel.offsetHeight; // commit the reset before rolling again
-                reel.style.transition = '';
-                item.classList.add('is-rolled');
-                timer = setTimeout(function () { item.classList.remove('is-rerolling'); }, 1200);
-            });
-        });
+        calc.addEventListener('input', update);
+        update();
     })();
 
     // Paths: hovering or focusing a row unfolds it; the last one opened stays open.

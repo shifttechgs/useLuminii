@@ -40,6 +40,7 @@
             </ol>
 
             <div class="lp-platform__stage">
+                <div class="lp-backdrop">
                 <figure class="lp-pf-window lp-pf-window--stage">
                     <div class="lp-pf-window__bar">
                         <span class="lp-pf-wordmark">use<strong>Luminii</strong></span>
@@ -63,6 +64,7 @@
                         </div>
                     </div>
                 </figure>
+                </div>
                 <p class="lp-platform__caption">Illustrative preview · sample business and client data</p>
             </div>
         </div>
