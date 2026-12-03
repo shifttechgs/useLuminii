@@ -32,7 +32,7 @@
         'company' => 'Company',
     ];
 @endphp
-<header class="lp-hdr{{ request()->routeIs('home', 'personal', 'pricing', 'features', 'solutions.business-operating-system') ? ' lp-hdr--light' : '' }}{{ $isPersonal ? ' lp-hdr--switch-only' : '' }}" id="lp-nav" data-audience="{{ $aud }}">
+<header class="lp-hdr{{ request()->routeIs('home', 'personal', 'pricing', 'features', 'about', 'contact.page', 'case-studies', 'security', 'privacy-policy', 'terms', 'solutions.business-operating-system') ? ' lp-hdr--light' : '' }}{{ $isPersonal ? ' lp-hdr--switch-only' : '' }}" id="lp-nav" data-audience="{{ $aud }}">
     {{-- Audience switch, Stitch-style: small pill above the bar, hides on scroll --}}
     <div class="lp-hdr__aud-row">
         @if($isPersonal)
