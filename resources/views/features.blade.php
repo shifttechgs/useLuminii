@@ -59,7 +59,7 @@
                         <div class="lp-page__links">
                             <a href="{{ route('solutions.business-operating-system') }}" class="lp-page__link-chip">See the solution page</a>
                             <a href="{{ route('pricing') }}" class="lp-page__link-chip">View pricing</a>
-                            <a href="{{ route('contact.page') }}" class="lp-page__link-chip">Book a demo</a>
+                            <a href="{{ route('contact.page') }}" class="lp-page__link-chip">Get started</a>
                             <a href="{{ route('security') }}" class="lp-page__link-chip">Review security</a>
                         </div>
                     </div>
@@ -300,7 +300,7 @@
                     <div class="lp-page__links">
                         <a href="{{ route('pricing') }}" class="lp-page__link-chip">View pricing</a>
                         <a href="{{ route('security') }}" class="lp-page__link-chip">Review security</a>
-                        <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--primary lp-btn--sm">Book a Demo</a>
+                        <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--primary lp-btn--sm">Get started</a>
                         <a href="{{ route('solutions.business-operating-system') }}" class="lp-btn lp-btn--outline lp-btn--sm">Get Your Business Flow Assessed</a>
                     </div>
                 </div>

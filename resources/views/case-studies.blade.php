@@ -137,7 +137,7 @@
                     <div class="lp-page__links">
                         <a href="{{ route('features') }}" class="lp-page__link-chip">Explore features</a>
                         <a href="{{ route('solutions.business-operating-system') }}" class="lp-page__link-chip">See the operating system</a>
-                        <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--primary lp-btn--sm">Book a Demo</a>
+                        <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--primary lp-btn--sm">Get started</a>
                         <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--outline lp-btn--sm">Get Your Business Flow Assessed</a>
                     </div>
                 </div>

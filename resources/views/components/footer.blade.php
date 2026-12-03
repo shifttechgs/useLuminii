@@ -30,10 +30,18 @@
             <div>
                 <p class="lp-footer__col-title">Get started</p>
                 <ul class="lp-footer__links">
-                    <li><a href="{{ url('/') }}#booking" class="lp-footer__link">Book a demo</a></li>
+                    <li><a href="{{ url('/') }}#booking" class="lp-footer__link">Get started</a></li>
                     <li><a href="{{ url('/') }}#process" class="lp-footer__link">How setup works</a></li>
                     <li><a href="{{ url('/') }}#faq" class="lp-footer__link">FAQ</a></li>
                     <li><a href="{{ url('/contact') }}" class="lp-footer__link">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="lp-footer__col-title">Industries</p>
+                <ul class="lp-footer__links lp-footer__links--plain">
+                    @foreach(['Salons & spas', 'Home services & trades', 'Estate agents', 'Solar installers', 'Fitness & studios', 'Dentists & clinics', 'Med spas', 'Chiropractors', 'Auto dealers'] as $industry)
+                    <li>{{ $industry }}</li>
+                    @endforeach
                 </ul>
             </div>
             <div>
@@ -42,6 +50,7 @@
                     <li><a href="{{ route('about') }}" class="lp-footer__link">About</a></li>
                     <li><a href="{{ route('case-studies') }}" class="lp-footer__link">Case studies</a></li>
                     <li><a href="{{ route('security') }}" class="lp-footer__link">Security</a></li>
+                    <li><a href="https://shifttechgs.com" target="_blank" rel="noopener" class="lp-footer__link">Websites by ShiftTech</a></li>
                 </ul>
             </div>
             <div class="lp-footer__socials" aria-label="Social links">

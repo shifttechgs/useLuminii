@@ -184,7 +184,7 @@
                     <div class="lp-page__links">
                         <a href="{{ route('privacy-policy') }}" class="lp-page__link-chip">Read privacy policy</a>
                         <a href="{{ route('terms') }}" class="lp-page__link-chip">Read terms</a>
-                        <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--primary lp-btn--sm">Book a Demo</a>
+                        <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--primary lp-btn--sm">Get started</a>
                         <a href="{{ route('contact.page') }}" class="lp-btn lp-btn--outline lp-btn--sm">Get Your Business Flow Assessed</a>
                     </div>
                 </div>

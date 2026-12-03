@@ -2,26 +2,29 @@
     $aud = $audience ?? 'business';
     $isPersonal = $aud === 'personal';
     $home = $isPersonal ? route('personal') : url('/');
-    $ctaLabel = $isPersonal ? 'Create a quote' : 'Book a Demo';
+    $ctaLabel = $isPersonal ? 'Create a quote' : 'Get started';
     $ctaHref = $isPersonal ? route('crm.quotes.create') : url('/') . '#booking';
 
     // Platform menu: the four stages of the flow [title, description, link]
     $platformTiles = $isPersonal ? [
         ['Get found', 'A website, Google reviews and WhatsApp that bring work to you.', url('/') . '#features'],
-        ['Win the job', 'A receptionist that answers first, 24/7, and quotes in two minutes.', url('/') . '#features'],
+        ['Win the job', 'Reply first on WhatsApp and send a quote in two minutes.', url('/') . '#features'],
         ['Get paid', 'Invoice in one tap, online payments and polite auto-reminders.', url('/') . '#features'],
         ['Stay sorted', 'Expenses and SARS-ready reports, handled as you go.', url('/') . '#features'],
     ] : [
-        ['Get noticed', 'Website, SEO, reviews and referrals that make you the obvious choice.', route('features')],
-        ['Win jobs', 'A 24/7 receptionist, CRM and quotes that land before competitors reply.', route('features')],
+        ['Get noticed', 'A lead form, shareable link and QR code that catch every enquiry.', route('features')],
+        ['Win jobs', 'A CRM and quotes that land before competitors reply.', route('features')],
         ['Work smarter', 'Scheduling, team management and client updates in one flow.', route('features')],
         ['Boost profits', 'Invoicing, expense tracking and SARS-ready compliance.', route('features')],
     ];
     $platformSide = [
-        ['Receptionist, 24/7', 'Replies to every enquiry, day and night.', url('/') . '#features'],
+        ['Lead capture', 'Every enquiry lands in your CRM.', url('/') . '#features'],
         ['WhatsApp leads', 'Capture and quote in the chat.', url('/') . '#features'],
         ['Client Hub', 'Clients approve quotes and pay online.', url('/') . '#features'],
     ];
+
+    // Industries we serve: shown in the Solutions menu and the footer (no per-industry pages yet, so plain text)
+    $industries = ['Salons & spas', 'Home services & trades', 'Estate agents', 'Solar installers', 'Fitness & studios', 'Dentists & clinics', 'Med spas', 'Chiropractors', 'Auto dealers'];
 
     $menus = [
         'platform' => 'Platform',
@@ -29,7 +32,7 @@
         'company' => 'Company',
     ];
 @endphp
-<header class="lp-hdr{{ request()->routeIs('home', 'personal') ? ' lp-hdr--light' : '' }}{{ $isPersonal ? ' lp-hdr--switch-only' : '' }}" id="lp-nav" data-audience="{{ $aud }}">
+<header class="lp-hdr{{ request()->routeIs('home', 'personal', 'pricing', 'solutions.business-operating-system') ? ' lp-hdr--light' : '' }}{{ $isPersonal ? ' lp-hdr--switch-only' : '' }}" id="lp-nav" data-audience="{{ $aud }}">
     {{-- Audience switch, Stitch-style: small pill above the bar, hides on scroll --}}
     <div class="lp-hdr__aud-row">
         @if($isPersonal)
@@ -119,8 +122,10 @@
                                 <span class="lp-mx-sol__meta">Free to start, no sign-up <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
                             </a>
                             <div class="lp-mx-side">
-                                <p class="lp-mx-side__label">Built for</p>
-                                <p class="lp-mx-trades">Plumbing, Electrical, Cleaning, Landscaping, HVAC &amp; Air, Pest Control</p>
+                                <p class="lp-mx-side__label">Industries</p>
+                                <ul class="lp-mx-industries">
+                                    @foreach($industries as $industry)<li>{{ $industry }}</li>@endforeach
+                                </ul>
                                 <a href="{{ route('case-studies') }}" class="lp-mx-side__more">Read case studies <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
                             </div>
                         </div>
@@ -140,6 +145,12 @@
                                         <i class="ph ph-arrow-right lp-mx__go" aria-hidden="true"></i>
                                     </a></li>
                                 @endforeach
+                                {{-- websites are a ShiftTech project, so this row leaves the site --}}
+                                <li><a href="https://shifttechgs.com" target="_blank" rel="noopener" class="lp-mx__row">
+                                    <span class="lp-mx__num">05</span>
+                                    <span class="lp-mx__text"><span class="lp-mx__title">Websites by ShiftTech</span><span class="lp-mx__desc">New sites and revamps, built by our design studio.</span></span>
+                                    <i class="ph ph-arrow-up-right lp-mx__go" aria-hidden="true"></i>
+                                </a></li>
                             </ol>
                             <div class="lp-talk">
                                 <span class="lp-talk__title">Talk to a person</span>
@@ -162,12 +173,14 @@
                                 <a href="{{ route('solutions.business-operating-system') }}" class="lp-macc__link">Service businesses</a>
                                 <a href="{{ route('personal') }}" class="lp-macc__link">Solo operators</a>
                                 <a href="{{ route('case-studies') }}" class="lp-macc__link">Case studies</a>
+                                <p class="lp-macc__note">Industries: {{ implode(', ', $industries) }}</p>
                             </details>
                             <details class="lp-macc">
                                 <summary>Company <i class="ph ph-caret-down" aria-hidden="true"></i></summary>
                                 <a href="{{ route('about') }}" class="lp-macc__link">About</a>
                                 <a href="{{ route('security') }}" class="lp-macc__link">Security</a>
                                 <a href="{{ route('contact.page') }}" class="lp-macc__link">Contact</a>
+                                <a href="https://shifttechgs.com" target="_blank" rel="noopener" class="lp-macc__link">Websites by ShiftTech</a>
                             </details>
                             @unless($isPersonal)<a href="{{ route('pricing') }}" class="lp-macc__top">Pricing</a>@endunless
                             @unless($isPersonal)<a href="{{ $home }}#faq" class="lp-macc__top">FAQ</a>@endunless

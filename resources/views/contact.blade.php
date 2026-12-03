@@ -30,7 +30,7 @@
     box-shadow: 0 12px 28px rgba(0,0,0,0.16);
 }
 .lp-contact-hero__badge i {
-    color: #F5C542;
+    color: #FFCC00;
     font-size: 15px;
 }
 .lp-contact-grid {
@@ -49,7 +49,7 @@
     width: 180px;
     height: 180px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(245,197,66,0.16) 0%, rgba(245,197,66,0) 72%);
+    background: radial-gradient(circle, rgba(255,204,0,0.16) 0%, rgba(255,204,0,0) 72%);
     pointer-events: none;
 }
 .lp-contact-panel__content {
@@ -146,7 +146,7 @@
     width: 38px;
     height: 38px;
     border-radius: 12px;
-    background: rgba(245,197,66,0.15);
+    background: rgba(255,204,0,0.15);
     color: #8A6400;
     display: flex;
     align-items: center;
@@ -169,7 +169,7 @@
 }
 .lp-contact-booking {
     background:
-        radial-gradient(circle at top left, rgba(245,197,66,0.12) 0%, rgba(245,197,66,0) 32%),
+        radial-gradient(circle at top left, rgba(255,204,0,0.12) 0%, rgba(255,204,0,0) 32%),
         linear-gradient(180deg, #F8F9FC 0%, #FFFFFF 100%);
 }
 .lp-contact-booking__grid {

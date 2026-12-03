@@ -1,40 +1,55 @@
 @php
     // Two plans. Business includes 3 users so it always starts above Starter
     // (previously Growth at R299/user undercut Starter for teams of 1-3).
-    // Annual = 10 months paid (2 months free), shown as the monthly equivalent.
+    // Annual = 10 months paid upfront (2 months free), shown as the monthly equivalent.
+    // The page opens on annual. No setup fee on any plan: every plan includes a free
+    // setup call after sign-up. Starter includes an embeddable lead form, not a website;
+    // custom websites are a ShiftTech project.
     $businessPlans = [
         [
             'key' => 'starter', 'name' => 'Starter', 'for' => 'A digital front door',
-            'description' => 'For solo operators who need a website, enquiry capture and a basic CRM.',
-            'monthly' => '999', 'annual' => '833', 'unit' => '/ month, flat',
+            'description' => 'For solo operators who need to capture enquiries, reply fast and keep track of clients.',
+            'monthly' => 999, 'annual' => 833,
+            'unit_monthly' => '/ month, flat', 'unit_annual' => '/ month, billed R9,990 yearly',
             'extra_monthly' => null, 'extra_annual' => null,
-            'monthly_setup' => 'Audit and standard build included.', 'annual_setup' => 'Audit and standard build included.',
-            'features' => ['Website that captures enquiries', 'AI receptionist, available 24/7', 'Lead capture and basic CRM', 'WhatsApp connected', 'Standard build and onboarding'],
+            'monthly_setup' => 'No setup fee. Free setup call included.', 'annual_setup' => 'No setup fee. Free setup call included.',
+            'recommended' => false,
+            'features_label' => "What's included",
+            'features' => ['Lead capture form for your website', 'Shareable form link and QR code', 'Basic CRM', 'Unlimited leads and clients', 'WhatsApp connected'],
         ],
         [
             'key' => 'business', 'name' => 'Business', 'for' => 'The full operating flow',
             'description' => 'For teams connecting their clients, quotes, jobs and finances in one workspace.',
-            'monthly' => '1,799', 'annual' => '1,499', 'unit' => '/ month, 3 users included',
+            'monthly' => 1799, 'annual' => 1499,
+            'unit_monthly' => '/ month, 3 users included', 'unit_annual' => '/ month, 3 users, billed R17,990 yearly',
             'extra_monthly' => '+ R299 per extra user / month', 'extra_annual' => '+ R249 per extra user / month',
-            'monthly_setup' => 'Setup fee depends on the build scope.', 'annual_setup' => 'Setup fee waived with annual billing.',
-            'features' => ['Everything in Starter', 'Full CRM and deal pipeline', 'Quote and proposal builder', 'Job scheduling', 'Invoicing and expenses', 'Business reports', 'Priority onboarding and support'],
+            'monthly_setup' => 'No setup fee. Free setup call included.', 'annual_setup' => 'No setup fee. Free setup call included.',
+            'recommended' => true,
+            // lists only what Business adds, so the upgrade reads at a glance
+            'features_label' => 'Starter, plus:',
+            'features' => ['Full CRM and deal pipeline', 'Quote and proposal builder', 'Job scheduling', 'Invoicing and expenses', 'Unlimited quotes, jobs and invoices', 'Business reports', 'Priority onboarding and support'],
         ],
     ];
+    $rand = fn (int $n) => number_format($n);
 @endphp
 
 <section class="lp-rates" id="pricing" aria-labelledby="rates-heading" data-business-pricing>
     <div class="lp-wrap">
         <header class="lp-rates__intro">
-            <div>
-                <div class="lp-section__label">Pricing</div>
-                <h2 id="rates-heading">A plan for the way<br><em>your business runs.</em></h2>
-            </div>
+            <div class="lp-section__label">Pricing</div>
+            <h1 id="rates-heading">A plan for the way<br><em>your business runs.</em></h1>
+            <p class="lp-rates__lede">Two plans, priced in rand. No setup fees, and no add-on fee for WhatsApp.</p>
+
             <div class="lp-rates__billing-block">
-                <div class="lp-rates__billing" role="group" aria-label="Billing period">
-                    <button type="button" aria-pressed="true" data-rate-billing="monthly">Monthly</button>
-                    <button type="button" aria-pressed="false" data-rate-billing="annual">Annual <span>2 months free</span></button>
+                {{-- sliding switch, the same control as the Business / Personal switch in the header --}}
+                <div class="lp-rates__billing" role="group" aria-label="Billing period" data-active="annual">
+                    <span class="lp-rates__thumb" aria-hidden="true"></span>
+                    <button type="button" aria-pressed="true" data-rate-billing="annual">Annual</button>
+                    <button type="button" aria-pressed="false" data-rate-billing="monthly">Monthly</button>
                 </div>
-                <p class="lp-rates__billing-note" data-rate-note aria-live="polite">Monthly billing. Choose annual for 2 months free.</p>
+                <p class="lp-rates__billing-note" data-rate-note aria-live="polite"
+                   data-annual="Annual saves <strong>R3,598</strong> a year on Business, <strong>R1,998</strong> on Starter."
+                   data-monthly="Monthly billing, cancel with 30 days notice. Switch to annual for 2 months free.">Annual saves <strong>R3,598</strong> a year on Business, <strong>R1,998</strong> on Starter.</p>
             </div>
         </header>
 
@@ -42,41 +57,39 @@
             @foreach($businessPlans as $plan)
                 <article class="lp-rates__plan lp-rates__plan--{{ $plan['key'] }}" aria-labelledby="plan-{{ $plan['key'] }}">
                     <div class="lp-rates__plan-intro">
-                        <span class="lp-rates__eyebrow">{{ $plan['for'] }}</span>
-                        <h3 id="plan-{{ $plan['key'] }}">{{ $plan['name'] }}</h3>
+                        <span class="lp-rates__eyebrow">{{ $plan['for'] }}@if($plan['recommended'])<span class="lp-rates__badge">Recommended</span>@endif</span>
+                        <h2 id="plan-{{ $plan['key'] }}">{{ $plan['name'] }}</h2>
                         <p class="lp-rates__description">{{ $plan['description'] }}</p>
                     </div>
                     <div class="lp-rates__price-block">
-                        <div class="lp-rates__price"><span>R</span><strong data-rate-swap data-monthly="{{ $plan['monthly'] }}" data-annual="{{ $plan['annual'] }}">{{ $plan['monthly'] }}</strong></div>
-                        <p class="lp-rates__unit">{{ $plan['unit'] }}</p>
+                        <div class="lp-rates__price"><span>R</span><strong data-rate-num data-monthly="{{ $plan['monthly'] }}" data-annual="{{ $plan['annual'] }}">{{ $rand($plan['annual']) }}</strong></div>
+                        <p class="lp-rates__unit" data-rate-swap data-monthly="{{ $plan['unit_monthly'] }}" data-annual="{{ $plan['unit_annual'] }}">{{ $plan['unit_annual'] }}</p>
                         @if($plan['extra_monthly'])
-                            <p class="lp-rates__extra" data-rate-swap data-monthly="{{ $plan['extra_monthly'] }}" data-annual="{{ $plan['extra_annual'] }}">{{ $plan['extra_monthly'] }}</p>
+                            <p class="lp-rates__extra" data-rate-swap data-monthly="{{ $plan['extra_monthly'] }}" data-annual="{{ $plan['extra_annual'] }}">{{ $plan['extra_annual'] }}</p>
                         @endif
-                        <p class="lp-rates__setup" data-rate-swap data-monthly="{{ $plan['monthly_setup'] }}" data-annual="{{ $plan['annual_setup'] }}">{{ $plan['monthly_setup'] }}</p>
+                        <p class="lp-rates__setup" data-rate-swap data-monthly="{{ $plan['monthly_setup'] }}" data-annual="{{ $plan['annual_setup'] }}">{{ $plan['annual_setup'] }}</p>
                     </div>
                     <div class="lp-rates__features">
-                        <span class="lp-rates__features-label">What's included</span>
+                        <span class="lp-rates__features-label">{{ $plan['features_label'] }}</span>
                         <ul>
                             @foreach($plan['features'] as $feature)
                                 <li><i class="ph ph-check" aria-hidden="true"></i>{{ $feature }}</li>
                             @endforeach
                         </ul>
                     </div>
-                    <a href="{{ url('/') }}?plan={{ $plan['key'] }}#booking" class="lp-rates__link" aria-label="Book a demo of {{ $plan['name'] }}">Book a demo<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                    <a href="{{ url('/') }}?plan={{ $plan['key'] }}#booking" class="lp-rates__link" aria-label="Get started with {{ $plan['name'] }}">Get started<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
                 </article>
             @endforeach
         </div>
 
-        {{-- Scale: scoped, not a priced plan --}}
-        <div class="lp-rates__scale">
-            <div>
-                <h3>Larger operation? <em>Let's scope it.</em></h3>
-                <p>For established businesses with multiple teams, locations or high job volumes: multi-location support, custom integrations, advanced analytics, a dedicated account manager and 4-hour SLA support.</p>
-            </div>
-            <a href="{{ url('/') }}?plan=scale#booking">Discuss your requirements <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-        </div>
+        {{-- Plans include a lead form, not a website; new websites are a ShiftTech project --}}
+        <p class="lp-rates__custom">Need a new website or a revamp? <a href="https://shifttechgs.com" target="_blank" rel="noopener">ShiftTech, our design studio<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>, builds and redesigns sites, quoted per project. Your useLuminii form plugs straight in.</p>
 
-        <div class="lp-rates__footer"><p>Not sure which plan fits? We can work through it with you.</p><a href="{{ url('/') }}#booking">Talk to us <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
+        {{-- One closing line instead of two: larger operations and the undecided go to the same conversation --}}
+        <div class="lp-rates__scale">
+            <p><strong>Need custom workflows?</strong> Multiple teams or locations, custom integrations, a dedicated account manager and 4-hour SLA support: we scope it with you on a call.</p>
+            <a href="{{ url('/') }}?plan=scale#booking">Talk to us <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
     </div>
 </section>
 
@@ -85,19 +98,35 @@
 (function () {
     var section = document.querySelector('[data-business-pricing]');
     if (!section) return;
+    var group = section.querySelector('.lp-rates__billing');
     var buttons = section.querySelectorAll('[data-rate-billing]');
-    buttons.forEach(function (button) {
-        button.addEventListener('click', function () {
-            var period = button.getAttribute('data-rate-billing');
-            buttons.forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
-            section.querySelectorAll('[data-rate-swap]').forEach(function (item) {
-                item.textContent = item.getAttribute('data-' + period);
-            });
-            section.querySelector('[data-rate-note]').textContent = period === 'annual'
-                ? 'Annual billing. Monthly equivalent shown.'
-                : 'Monthly billing. Choose annual for 2 months free.';
-        });
-    });
+    var note = section.querySelector('[data-rate-note]');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+
+    // Prices roll to the new figure, like a till. Instant when motion is reduced.
+    function roll(el, to) {
+        var from = Number(el.textContent.replace(/,/g, ''));
+        if (still.matches || from === to) { el.textContent = fmt(to); return; }
+        var start = null, dur = 520;
+        function step(t) {
+            if (start === null) start = t;
+            var p = Math.min((t - start) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt(from + (to - from) * e);
+            if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    function setPeriod(period) {
+        group.setAttribute('data-active', period);
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-rate-billing') === period)); });
+        section.querySelectorAll('[data-rate-swap]').forEach(function (el) { el.textContent = el.getAttribute('data-' + period); });
+        section.querySelectorAll('[data-rate-num]').forEach(function (el) { roll(el, Number(el.getAttribute('data-' + period))); });
+        note.innerHTML = note.getAttribute('data-' + period);
+        document.querySelectorAll('[data-compare-setup]').forEach(function (el) { el.textContent = el.getAttribute('data-' + period); });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setPeriod(b.getAttribute('data-rate-billing')); }); });
 })();
 </script>
 @endpush

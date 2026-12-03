@@ -116,32 +116,40 @@
                             </div>
                         </div>
 
+                        {{-- A paper job docket: punched, ruled fields, a tear-off line, a status box, a rubber stamp.
+                             The two sheets underneath are the other jobs waiting in the pile. --}}
                         <div class="lp-gap__record" aria-hidden="true">
-                            <div class="lp-gap__ticket">
-                                <div class="lp-gap__ticket-head">
-                                    <span class="lp-gap__ticket-icon"><i class="ph {{ $gap['icon'] }}"></i></span>
-                                    <span class="lp-gap__ticket-ref">{{ $gap['ref'] }}</span>
-                                    <span class="lp-gap__ticket-time">{{ $gap['time'] }}</span>
+                            <div class="lp-gap__docket">
+                                <div class="lp-gap__docket-top">
+                                    <span class="lp-gap__punch"></span>
+                                    <span class="lp-gap__docket-type">{{ $gap['stage'] }} docket</span>
+                                    <span class="lp-gap__docket-ref">No. {{ $gap['ref'] }}</span>
                                 </div>
-                                <p class="lp-gap__ticket-client">{{ $gap['client'] }}</p>
-                                <p class="lp-gap__ticket-detail">{{ $gap['detail'] }}</p>
 
-                                <div class="lp-gap__ticket-cut"></div>
+                                <dl class="lp-gap__fields">
+                                    <div class="lp-gap__field lp-gap__field--client"><dt>Client</dt><dd>{{ $gap['client'] }}</dd></div>
+                                    <div class="lp-gap__field"><dt>Job</dt><dd>{{ $gap['detail'] }}</dd></div>
+                                    <div class="lp-gap__field lp-gap__field--logged"><dt>Logged</dt><dd>{{ $gap['time'] }}</dd>
+                                        {{-- stamped on the short Logged row, clear of the writing --}}
+                                        <span class="lp-gap__stamp"><span>Handled</span></span>
+                                    </div>
+                                </dl>
+
+                                <div class="lp-gap__tear"></div>
 
                                 <div class="lp-gap__status">
+                                    <span class="lp-gap__status-label">Status</span>
                                     <div class="lp-gap__status-state lp-gap__status-state--before">
-                                        <span class="lp-gap__dot"></span>
+                                        <span class="lp-gap__box"></span>
                                         <strong>{{ $gap['before_status'] }}</strong>
                                         <small>{{ $gap['before_meta'] }}</small>
                                     </div>
                                     <div class="lp-gap__status-state lp-gap__status-state--after">
-                                        <span class="lp-gap__dot"></span>
+                                        <span class="lp-gap__box"><i class="ph ph-check"></i></span>
                                         <strong>{{ $gap['after_status'] }}</strong>
                                         <small>{{ $gap['after_meta'] }}</small>
                                     </div>
                                 </div>
-
-                                <span class="lp-gap__stamp">Handled</span>
                             </div>
                         </div>
                     </article>
