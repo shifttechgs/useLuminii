@@ -92,7 +92,7 @@
                 'price' => '1799',
                 'priceCurrency' => 'ZAR',
                 'priceSpecification' => $monthly('1799', 'per month, 3 users included; R299 per extra user'),
-                'description' => 'Everything in Core plus 3 users and team management, sales pipeline, expense tracking, business reports and recurring invoices. R299 per extra user per month. No setup fee, free setup call.',
+                'description' => 'Everything in Core plus 3 users and team management, sales pipeline, expense tracking, stock management, business reports and recurring invoices. R299 per extra user per month. No setup fee, free setup call.',
             ],
         ],
         'provider' => $orgRef,

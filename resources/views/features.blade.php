@@ -46,6 +46,12 @@
             'points' => ['Categories and vendors', 'Upload the receipt with each expense', 'Export to CSV for your accountant'],
         ],
         [
+            'id' => 'stock', 'label' => 'Stock', 'icon' => 'ph-package', 'screen' => null,
+            'title' => 'Know your stock', 'em' => 'before you run out.',
+            'lead' => 'Keep a list of the parts and materials you carry. Add them to a job, and they come off stock when the job is completed. On the Business plan.',
+            'points' => ['Quantity on hand, cost and sell price for every item', 'Parts on a job come off stock when it\'s completed, and go back if it\'s reopened', 'A notification when an item drops to its reorder level', 'A history of every change: received, used, counted'],
+        ],
+        [
             'id' => 'reports', 'label' => 'Reports', 'icon' => 'ph-chart-line-up', 'screen' => null,
             'title' => 'Know where', 'em' => 'the money is.',
             'lead' => 'See what you invoiced, what has been paid, what is overdue and what you spent, for this week, this month, this year or any range you pick.',
@@ -147,6 +153,18 @@
                                 </tbody>
                             </table>
                             <p class="lp-pf-note"><i class="ph ph-paperclip" aria-hidden="true"></i><span>Vendor, category and the slip together. <strong>Ready for month end.</strong></span></p>
+                        @elseif($m['id'] === 'stock')
+                            <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Stock</h4><span>TN Plumbing</span></div>
+                            <table class="lp-pf-table">
+                                <caption class="lp-pf-sr">Illustrative stock items</caption>
+                                <thead><tr><th>Item</th><th>On hand</th><th>Next action</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Geyser 150L</strong><small>Reorder at 2</small></td><td>1 each</td><td><span class="lp-pf-pill lp-pf-pill--amber">Reorder now</span></td></tr>
+                                    <tr><td><strong>Copper pipe 15mm</strong><small>Reorder at 20</small></td><td>64 metre</td><td><span class="lp-pf-pill lp-pf-pill--green">In stock</span></td></tr>
+                                    <tr><td><strong>Elbow 15mm</strong><small>Reorder at 30</small></td><td>118 each</td><td><span class="lp-pf-pill lp-pf-pill--green">In stock</span></td></tr>
+                                </tbody>
+                            </table>
+                            <p class="lp-pf-note"><i class="ph ph-check-circle" aria-hidden="true"></i><span>Job JOB-4F21 completed: 6 m copper pipe and 4 elbows <strong>taken off stock.</strong></span></p>
                         @else
                             <div class="lp-pf-screen__head"><h4><i class="ph {{ $m['icon'] }}" aria-hidden="true"></i> Reports</h4><span>This month</span></div>
                             <dl class="lp-ft-stats">

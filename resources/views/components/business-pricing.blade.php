@@ -29,7 +29,7 @@
             'recommended' => true,
             // lists only what Business adds, so the upgrade reads at a glance
             'features_label' => 'Core, plus:',
-            'features' => ['3 users and team management', 'Sales pipeline board', 'Expense tracking with slips', 'Business reports and CSV exports', 'Recurring invoices', 'Priority onboarding and support'],
+            'features' => ['3 users and team management', 'Sales pipeline board', 'Expense tracking with slips', 'Stock management', 'Business reports and CSV exports', 'Recurring invoices', 'Priority onboarding and support'],
         ],
     ];
     $rand = fn (int $n) => number_format($n);

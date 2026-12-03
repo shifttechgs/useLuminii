@@ -30,6 +30,7 @@
             ['ph-calendar-check', 'Job scheduling', 'Book the work, see the week', $ft . '#jobs'],
             ['ph-address-book', 'Client management', 'History and notes on every client', $ft . '#clients'],
             ['ph-users-three', 'Team management', 'Add your people, assign the work', $ft . '#extras'],
+            ['ph-package', 'Stock management', 'Parts come off stock as jobs finish', $ft . '#stock'],
         ]],
         ['Get paid', [
             ['ph-receipt', 'Invoicing', 'Straight from the job, in a click', $ft . '#invoices'],

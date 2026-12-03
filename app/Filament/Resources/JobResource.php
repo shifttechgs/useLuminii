@@ -59,11 +59,30 @@ class JobResource extends Resource
                 ->schema([
                     Forms\Components\Repeater::make('items')->relationship()
                         ->schema([
-                            Forms\Components\TextInput::make('description')->required()->columnSpan(3),
-                            Forms\Components\TextInput::make('quantity')->numeric()->default(1)->columnSpan(1),
+                            // Business plan: a line can use a stock item; it comes off stock when the job is Completed
+                            Forms\Components\Select::make('stock_item_id')
+                                ->label('From stock')
+                                ->placeholder('Not from stock')
+                                ->options(fn () => \App\Models\StockItem::where('is_active', true)->orderBy('name')->get()
+                                    ->mapWithKeys(fn ($s) => [$s->id => $s->label() . ' · ' . rtrim(rtrim(number_format((float) $s->quantity_on_hand, 2, '.', ''), '0'), '.') . ' ' . $s->unit . ' left']))
+                                ->searchable()->nullable()->live()
+                                ->rule(\App\Support\BusinessRules::exists('stock_items'))
+                                ->afterStateUpdated(function ($state, Forms\Set $set) {
+                                    if ($state && ($item = \App\Models\StockItem::find($state))) {
+                                        $set('description', $item->name);
+                                        if ($item->sell_price !== null) {
+                                            $set('unit_price', $item->sell_price);
+                                        }
+                                    }
+                                })
+                                ->visible(fn () => \App\Support\Plan::hasStock())
+                                ->columnSpan(2),
+                            Forms\Components\TextInput::make('description')->required()
+                                ->columnSpan(fn () => \App\Support\Plan::hasStock() ? 2 : 4),
+                            Forms\Components\TextInput::make('quantity')->numeric()->default(1)->minValue(1)->columnSpan(1),
                             Forms\Components\TextInput::make('unit_price')->label('Unit Price (R)')->numeric()->default(0)->columnSpan(1),
                             Forms\Components\TextInput::make('tax_rate')->label('Tax %')->numeric()->default(15)->columnSpan(1),
-                        ])->columns(6)->addActionLabel('+ Add Item')->reorderable('sort_order')->defaultItems(1),
+                        ])->columns(7)->addActionLabel('+ Add Item')->reorderable('sort_order')->defaultItems(1),
                 ]),
 
             Forms\Components\Section::make('Notes & Instructions')

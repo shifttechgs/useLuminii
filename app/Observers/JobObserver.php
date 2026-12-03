@@ -6,6 +6,7 @@ use App\Models\Job;
 use App\Models\Invoice;
 use App\Models\ActivityLog;
 use App\Services\NotificationService;
+use App\Services\StockService;
 
 class JobObserver
 {
@@ -18,6 +19,9 @@ class JobObserver
     public function updated(Job $job): void
     {
         if ($job->isDirty('job_status')) {
+            // parts used on the job come off stock while it is Completed, and go back if it isn't
+            StockService::syncJob($job);
+
             $old = $job->getOriginal('job_status');
             $new = $job->job_status;
 

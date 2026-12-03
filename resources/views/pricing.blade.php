@@ -40,7 +40,7 @@
                  'description' => 'For solo operators: lead capture form, client records, quotes accepted online, job scheduling, invoicing with online card payments and the client hub. 1 user. No setup fee, free setup call. Annual billing R416/month.'],
                 ['@type' => 'Offer', 'name' => 'Business', 'price' => '1799', 'priceCurrency' => 'ZAR',
                  'priceSpecification' => $monthly('1799', 'per month, 3 users included; R299 per extra user'),
-                 'description' => 'Everything in Core plus 3 users and team management, sales pipeline, expense tracking, business reports and recurring invoices. R299 per extra user per month. No setup fee, free setup call. Annual billing R1,499/month.'],
+                 'description' => 'Everything in Core plus 3 users and team management, sales pipeline, expense tracking, stock management, business reports and recurring invoices. R299 per extra user per month. No setup fee, free setup call. Annual billing R1,499/month.'],
             ],
         ],
     ];
@@ -91,6 +91,7 @@
                 ['Client hub for your clients', true, true],
                 ['Recurring invoices', false, true],
                 ['Expense tracking with slips', false, true],
+                ['Stock management with low-stock alerts', false, true],
                 ['Quotes, jobs and invoices', 'Unlimited', 'Unlimited'],
             ],
             'Reports' => [
