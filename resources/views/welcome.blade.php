@@ -80,9 +80,9 @@
                 '@type' => 'Offer',
                 'name' => 'Core',
                 'url' => route('pricing'),
-                'price' => '799',
+                'price' => '499',
                 'priceCurrency' => 'ZAR',
-                'priceSpecification' => $monthly('799', 'per month, 1 user'),
+                'priceSpecification' => $monthly('499', 'per month, 1 user'),
                 'description' => 'For solo operators: lead capture form, client records, quotes accepted online, job scheduling, invoicing with online card payments and the client hub. 1 user. No setup fee, free setup call.',
             ],
             [

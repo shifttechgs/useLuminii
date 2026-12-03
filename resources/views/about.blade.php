@@ -10,7 +10,7 @@
     $beliefs = [
         ['One record, not five tools', 'The enquiry, the quote, the job and the invoice are the same record. Nothing gets typed twice.'],
         ['Plain words', 'Your team should understand every screen on day one. No jargon, no training manual.'],
-        ['Priced for small teams', 'A monthly plan from R799, no setup fee, and a free setup call to get you running.'],
+        ['Priced for small teams', 'A monthly plan from R499, no setup fee, and a free setup call to get you running.'],
         ['We only show what\'s built', 'Every feature on this site is in the product today. No promises dressed up as features.'],
     ];
 

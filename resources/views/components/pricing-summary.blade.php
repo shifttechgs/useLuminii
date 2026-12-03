@@ -1,7 +1,7 @@
 @php
     // Plan lines are taken from the FAQ answer "Which plan should I choose?"
     $plans = [
-        ['name' => 'Core', 'line' => 'Leads, quotes, jobs and invoices for one person.',           'from' => '', 'price' => 'R799', 'unit' => '/month, 1 user'],
+        ['name' => 'Core', 'line' => 'Leads, quotes, jobs and invoices for one person.',           'from' => '', 'price' => 'R499', 'unit' => '/month, 1 user'],
         ['name' => 'Business', 'line' => 'Adds your team, pipeline, expenses and reports.', 'from' => 'from', 'price' => 'R1,799', 'unit' => '/month, 3 users'],
     ];
 @endphp

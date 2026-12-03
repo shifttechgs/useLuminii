@@ -7,16 +7,16 @@
         ['q' => 'What counts as a user on the Business plan?', 'a' => 'A user is anyone who logs into the system to manage jobs, quotes, clients, or operations. Business includes 3 users; each extra user is R299 per month (R249 on annual billing). Client portal access does not count as a paid user seat.'],
         ['q' => 'Do I need a website?', 'a' => 'No. You get a lead capture form to add to your existing website, plus a hosted form link and QR code you can share on WhatsApp, Google or social media. If you want a new website, ShiftTech, our design studio, builds custom sites, quoted per project, and your form plugs straight in.'],
         ['q' => 'Can I start on Core and upgrade later?', 'a' => 'Yes. Start on Core on your own, then move to Business when you add people to the team or want the pipeline, expenses and reports. Your clients, quotes, jobs and invoices come with you.'],
-        ['q' => 'How does annual billing work?', 'a' => 'You pay for 10 months upfront and get 12, so 2 months are free: R7,990 a year for Core, R17,990 for Business. Monthly plans have no lock-in and cancel with 30 days notice.'],
+        ['q' => 'How does annual billing work?', 'a' => 'You pay for 10 months upfront and get 12, so 2 months are free: R4,990 a year for Core, R17,990 for Business. Monthly plans have no lock-in and cancel with 30 days notice.'],
         ['q' => 'What if I need custom workflows?', 'a' => 'For custom workflows and integrations, or for multiple teams, locations or high job volumes, we start with a call to scope what you need, then send you a written proposal.'],
     ];
 @endphp
 
 @section('title', 'Pricing - useLuminii for Service Businesses in South Africa')
-@section('description', 'Simple, transparent pricing for service businesses. Core R799/month for one person, or Business from R1,799/month with 3 users. No setup fees. Annual billing saves 2 months.')
+@section('description', 'Simple, transparent pricing for service businesses. Core R499/month for one person, or Business from R1,799/month with 3 users. No setup fees. Annual billing saves 2 months.')
 @section('keywords', 'CRM pricing South Africa, service business software cost, job management software pricing, useLuminii pricing, CRM for contractors price')
 @section('og_title', 'useLuminii Pricing - Transparent Plans for Service Businesses')
-@section('og_description', 'Core R799/mo for one person, or Business from R1,799/mo with 3 users included. One operating system for service businesses.')
+@section('og_description', 'Core R499/mo for one person, or Business from R1,799/mo with 3 users included. One operating system for service businesses.')
 
 @push('head-scripts')
 @php
@@ -35,9 +35,9 @@
             'operatingSystem' => 'Web',
             'provider' => ['@id' => url('/') . '#organization'],
             'offers' => [
-                ['@type' => 'Offer', 'name' => 'Core', 'price' => '799', 'priceCurrency' => 'ZAR',
-                 'priceSpecification' => $monthly('799', 'per month, 1 user'),
-                 'description' => 'For solo operators: lead capture form, client records, quotes accepted online, job scheduling, invoicing with online card payments and the client hub. 1 user. No setup fee, free setup call. Annual billing R666/month.'],
+                ['@type' => 'Offer', 'name' => 'Core', 'price' => '499', 'priceCurrency' => 'ZAR',
+                 'priceSpecification' => $monthly('499', 'per month, 1 user'),
+                 'description' => 'For solo operators: lead capture form, client records, quotes accepted online, job scheduling, invoicing with online card payments and the client hub. 1 user. No setup fee, free setup call. Annual billing R416/month.'],
                 ['@type' => 'Offer', 'name' => 'Business', 'price' => '1799', 'priceCurrency' => 'ZAR',
                  'priceSpecification' => $monthly('1799', 'per month, 3 users included; R299 per extra user'),
                  'description' => 'Everything in Core plus 3 users and team management, sales pipeline, expense tracking, business reports and recurring invoices. R299 per extra user per month. No setup fee, free setup call. Annual billing R1,499/month.'],

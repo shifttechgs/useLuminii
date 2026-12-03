@@ -4245,7 +4245,7 @@ body .lp-page__visual-title { font-weight: 400; letter-spacing: -0.02em; }
 }
 
 /* Intro */
-.lp-platform__intro { max-width: 760px; margin-bottom: var(--space-intro); }
+.lp-platform__intro { max-width: none; margin-bottom: var(--space-intro); }
 .lp-platform__intro .lp-section__label { margin-bottom: var(--space-label); }
 .lp-platform__intro h2 {
     margin: 0 0 var(--space-lead);
@@ -5340,7 +5340,7 @@ body .lp-page__visual-title { font-weight: 400; letter-spacing: -0.02em; }
 .lp-cost__row {
     display: grid;
     /* fixed tracks so every row lines up: name | line | leader | price | arrow */
-    grid-template-columns: clamp(150px, 14vw, 200px) minmax(0, 40ch) minmax(60px, 1fr) clamp(200px, 18vw, 260px) 28px;
+    grid-template-columns: clamp(150px, 14vw, 200px) minmax(0, 40ch) minmax(60px, 1fr) max-content 28px;
     align-items: baseline;
     column-gap: 24px;
     padding: clamp(26px, 2.6vw, 36px) 4px;
@@ -7325,3 +7325,23 @@ button.lp-demo__slot:hover { border-color: var(--ink); }
 .lp-article__note strong { color: var(--ink); font-weight: 500; }
 .lp-article__body p.lp-article__small { margin-top: 32px; color: #5D6B64; font-size: 14px; }
 .lp-px--resources { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* =====================================================================
+   PRICING: team size stepper, crossed-out monthly price, recommended follows the team
+   ===================================================================== */
+.lp-rates__badge { visibility: hidden; }
+.lp-rates__plan.is-recommended .lp-rates__badge { visibility: visible; }
+.lp-rates__team { display: flex; align-items: center; gap: 14px; margin-top: 18px; color: #5D6B64; font-size: 15px; }
+.lp-rates__stepper { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: rgba(8,29,58,.06); }
+.lp-rates__stepper button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font-size: 15px; cursor: pointer; transition: background .15s ease, opacity .15s ease; }
+.lp-rates__stepper button:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.lp-rates__stepper button:disabled { opacity: .35; cursor: default; }
+.lp-rates__stepper button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lp-rates__stepper output { min-width: 96px; color: var(--ink); font-size: 15px; font-weight: 500; text-align: center; font-variant-numeric: tabular-nums; }
+.lp-rates__was { min-height: 22px; margin: 0 0 6px; color: #8A96A3; font-size: 17px; }
+.lp-rates__was s { text-decoration-thickness: 1.5px; }
+.lp-rates[data-period="monthly"] .lp-rates__was { visibility: hidden; }
+.lp-rates__plan--business .lp-rates__was { color: rgba(255,255,255,.5); }
+.lp-rates__solo { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--r-card); background: #fff; color: var(--ink); font-size: 14px; line-height: 1.45; }
+.lp-rates__plan { transition: opacity .25s ease; }
+.lp-rates__plan.is-muted > :not(.lp-rates__price-block) { opacity: .55; }

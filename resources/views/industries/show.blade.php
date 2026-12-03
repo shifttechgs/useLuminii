@@ -35,7 +35,7 @@
                     <a href="{{ url('/') }}#booking" class="lp-fh__btn lp-fh__btn--solid">Get started</a>
                     <a href="{{ route('solutions.business-operating-system') }}#demo" class="lp-fh__btn lp-fh__btn--ghost">Try the demo <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
                 </div>
-                <p class="lp-fh__trust">From R799 a month · No setup fee · Free setup call</p>
+                <p class="lp-fh__trust">From R499 a month · No setup fee · Free setup call</p>
             </div>
         </div>
     </section>
