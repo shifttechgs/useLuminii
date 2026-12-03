@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
     <meta name="author" content="useLuminii">
 
@@ -44,9 +44,17 @@
     <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
     <meta name="theme-color" content="#0A0A0A">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    {{-- Fonts are self-hosted (Latin, variable: one file per family) so text doesn't wait on two
+         round trips to Google. Inter Tight is preloaded: it sets every heading, including the LCP. --}}
+    <link rel="preload" href="{{ asset('fonts/inter-tight-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 300 600; font-display: swap;
+            src: url('{{ asset('fonts/inter-tight-latin.woff2') }}') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+        @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400 500; font-display: swap;
+            src: url('{{ asset('fonts/geist-mono-latin.woff2') }}') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    </style>
 
     {{-- Lean pages (home, personal) use no Bootstrap grid/components and no AOS: they load only
          Bootstrap's 10 KB reboot (verified identical layout) instead of the full 232 KB file. --}}
@@ -121,6 +129,8 @@
 </main>
 
 @include('components.footer')
+
+@include('components.mobile-tabbar')
 
 @unless(View::hasSection('lean_css'))
 <script src="{{ asset('useluminii/assets/js/aos.js') }}" defer></script>

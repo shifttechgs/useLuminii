@@ -1,6 +1,6 @@
 {{-- One view of the sample client record. Expects $key and $view. --}}
 <div class="lp-pf-screen__head">
-    <h4><i class="ph {{ $view['icon'] }}" aria-hidden="true"></i> {{ $view['title'] }}</h4>
+    <p class="lp-pf-screen__h"><i class="ph {{ $view['icon'] }}" aria-hidden="true"></i> {{ $view['title'] }}</p>
     <span>TN Plumbing</span>
 </div>
 

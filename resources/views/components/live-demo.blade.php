@@ -157,7 +157,7 @@
                     if (s[3]) return '<span class="lp-demo__slot is-busy"><b>' + s[0] + ' ' + s[1] + '</b><small>' + s[2] + ' · booked</small></span>';
                     return '<button type="button" class="lp-demo__slot' + (picked ? ' is-picked' : '') + (S.slot === null ? ' is-cue' : '') + '" data-act="slot" data-i="' + i + '" aria-pressed="' + picked + '" aria-label="Book ' + label + '"><b>' + s[0] + ' ' + s[1] + '</b><small>' + s[2] + (picked ? ' · Amina' : ' · free') + '</small></button>';
                 }).join('') + '</div>';
-                return ['Jobs', '<div class="lp-pf-screen__head"><h4><i class="ph ph-calendar-check" aria-hidden="true"></i> JOB-2290 · Water heater</h4><span>' + (S.slot === null ? 'Pick a slot' : 'Booked') + '</span></div>' + grid +
+                return ['Jobs', '<div class="lp-pf-screen__head"><p class="lp-pf-screen__h"><i class="ph ph-calendar-check" aria-hidden="true"></i> JOB-2290 · Water heater</p><span>' + (S.slot === null ? 'Pick a slot' : 'Booked') + '</span></div>' + grid +
                     '<div class="lp-demo__actions">' + (S.slot === null ? '' : btn('invoice', 'Job done: send the invoice', true)) + '</div>'];
             case 5:
                 return ['Invoices', invoiceDoc('Sent', 'lp-pf-pill--amber') + wait('Invoice sent with the job\'s lines. Your turn: pay it on Amina\'s phone.')];

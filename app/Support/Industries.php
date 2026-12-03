@@ -17,6 +17,7 @@ class Industries
     {
         return [
             'home-services' => [
+                'meta'   => 'Software for plumbers, electricians and handymen: every call-out, quote and follow-up on one record, from the first WhatsApp to the paid invoice.',
                 'name'   => 'Home services & trades',
                 'icon'   => 'ph-wrench',
                 'short'  => 'Plumbers, electricians, builders, handymen',
@@ -59,6 +60,7 @@ class Industries
                 'note'   => null,
             ],
             'salons-spas' => [
+                'meta'   => 'Software for salons and spas: Instagram and WhatsApp enquiries on one list, client history in one place, and what the month earned.',
                 'name'   => 'Salons & spas',
                 'icon'   => 'ph-scissors',
                 'short'  => 'Hair, beauty, nails and spa',
@@ -80,6 +82,7 @@ class Industries
                 'note'   => 'useLuminii doesn\'t take online bookings yet. Appointments go on the team calendar.',
             ],
             'estate-agents' => [
+                'meta'   => 'Software for estate agents: enquiries from portals, boards and referrals on one list, with who needs a reply today and every lead tracked.',
                 'name'   => 'Estate agents',
                 'icon'   => 'ph-house-line',
                 'short'  => 'Sales and rentals',
@@ -122,6 +125,7 @@ class Industries
                 'note'   => 'useLuminii doesn\'t do class booking or door access. It handles enquiries, members and billing.',
             ],
             'dentists-clinics' => [
+                'meta'   => 'Software for dental practices and clinics: new-patient enquiries and treatment quotes on one list, with a next step on each.',
                 'name'   => 'Dentists & clinics',
                 'icon'   => 'ph-tooth',
                 'short'  => 'Dental, physio and private practices',
@@ -143,6 +147,7 @@ class Industries
                 'note'   => 'useLuminii isn\'t a clinical records or medical aid billing system. Keep clinical notes in your practice software.',
             ],
             'med-spas' => [
+                'meta'   => 'Software for aesthetic clinics: every enquiry on one list, treatment packages clients accept online, and a follow-up for the undecided.',
                 'name'   => 'Med spas',
                 'icon'   => 'ph-sparkle',
                 'short'  => 'Aesthetics and skin clinics',
@@ -185,6 +190,7 @@ class Industries
                 'note'   => 'useLuminii isn\'t a clinical records system. Keep clinical notes in your practice software.',
             ],
             'auto-dealers' => [
+                'meta'   => 'Software for car dealers: enquiries from every listing on one list, so you reply first and keep each buyer moving to a sale.',
                 'name'   => 'Auto dealers',
                 'icon'   => 'ph-car',
                 'short'  => 'Dealerships and used car lots',

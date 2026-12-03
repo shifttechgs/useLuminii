@@ -13,7 +13,7 @@
 @endphp
 
 @section('title', 'Pricing - useLuminii for Service Businesses in South Africa')
-@section('description', 'Simple, transparent pricing for service businesses. Core R499/month for one person, or Business from R1,799/month with 3 users. No setup fees. Annual billing saves 2 months.')
+@section('description', 'Pricing in rand: Core R499/month for one person, or Business from R1,799/month with 3 users. No setup fees, and annual billing saves 2 months.')
 @section('keywords', 'CRM pricing South Africa, service business software cost, job management software pricing, useLuminii pricing, CRM for contractors price')
 @section('og_title', 'useLuminii Pricing - Transparent Plans for Service Businesses')
 @section('og_description', 'Core R499/mo for one person, or Business from R1,799/mo with 3 users included. One operating system for service businesses.')
