@@ -1,5 +1,6 @@
-{{-- FOOTER (shared by every page): brand + direct contact on top,
-     three short link columns, then a quiet legal bar. --}}
+{{-- FOOTER (shared by every page): brand + direct contact on top, link columns
+     (Industries is double width with a two-column list, so the columns end level),
+     then the legal bar with the social icons. --}}
 <footer class="lp-footer">
     <div class="lp-wrap">
         <div class="lp-footer__top">
@@ -36,7 +37,7 @@
                     <li><a href="{{ url('/contact') }}" class="lp-footer__link">Contact</a></li>
                 </ul>
             </div>
-            <div>
+            <div class="lp-footer__col--wide">
                 <p class="lp-footer__col-title">Industries</p>
                 <ul class="lp-footer__links lp-footer__links--plain">
                     @foreach(['Salons & spas', 'Home services & trades', 'Estate agents', 'Solar installers', 'Fitness & studios', 'Dentists & clinics', 'Med spas', 'Chiropractors', 'Auto dealers'] as $industry)
@@ -53,21 +54,20 @@
                     <li><a href="https://shifttechgs.com" target="_blank" rel="noopener" class="lp-footer__link">Websites by ShiftTech</a></li>
                 </ul>
             </div>
-            <div class="lp-footer__socials" aria-label="Social links">
-                <p class="lp-footer__col-title">Follow</p>
-                <div class="lp-footer__social-row">
-                    <a href="https://facebook.com/useluminii" class="lp-footer__social" target="_blank" rel="noopener" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a>
-                    <a href="https://linkedin.com/company/useluminii" class="lp-footer__social" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
-                    <a href="https://instagram.com/useluminii" class="lp-footer__social" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a>
-                </div>
-            </div>
         </nav>
 
         <div class="lp-footer__bottom">
             <p class="lp-footer__copy">&copy; {{ date('Y') }} useLuminii. A product of <a href="https://shifttechgs.com" target="_blank" rel="noopener" class="lp-footer__maker">ShiftTech</a>. All rights reserved.</p>
-            <div class="lp-footer__legal">
-                <a href="{{ route('privacy-policy') }}">Privacy</a>
-                <a href="{{ route('terms') }}">Terms</a>
+            <div class="lp-footer__end">
+                <div class="lp-footer__legal">
+                    <a href="{{ route('privacy-policy') }}">Privacy</a>
+                    <a href="{{ route('terms') }}">Terms</a>
+                </div>
+                <div class="lp-footer__social-row" aria-label="Follow useLuminii">
+                    <a href="https://facebook.com/useluminii" class="lp-footer__social" target="_blank" rel="noopener" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com/company/useluminii" class="lp-footer__social" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+                    <a href="https://instagram.com/useluminii" class="lp-footer__social" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a>
+                </div>
             </div>
         </div>
     </div>

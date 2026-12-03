@@ -582,6 +582,42 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
+<script>
+// FAQ: open on hover (mouse devices only; touch and keyboard keep click/Enter).
+// Works for the homepage <details> list and the pricing button accordion.
+(function () {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var timer, lastHover = 0;
+    // keep the hovered question still while the one above it collapses
+    function hold(el) {
+        var top = el.getBoundingClientRect().top, end = performance.now() + 550;
+        (function step() {
+            var d = el.getBoundingClientRect().top - top;
+            if (Math.abs(d) > .5) window.scrollBy({ top: d, behavior: 'instant' }); // instant: the page has smooth scroll on
+            if (performance.now() < end) requestAnimationFrame(step);
+        })();
+    }
+    function isOpen(item) { return item.tagName === 'DETAILS' ? item.open : item.classList.contains('open'); }
+    function open(item) {
+        if (isOpen(item)) return;
+        lastHover = Date.now();
+        hold(item);
+        if (item.tagName === 'DETAILS') { item.open = true; return; } // name= closes the others
+        var btn = item.querySelector('.lp-faq-btn');
+        if (btn) btn.click();
+    }
+    document.querySelectorAll('.lp-questions__item, .lp-faq-item').forEach(function (item) {
+        item.addEventListener('mouseenter', function () { clearTimeout(timer); timer = setTimeout(function () { open(item); }, 120); });
+        item.addEventListener('mouseleave', function () { clearTimeout(timer); });
+        var trigger = item.querySelector('summary, .lp-faq-btn');
+        if (trigger) trigger.addEventListener('click', function (e) {
+            // a reflex click straight after hover opened it should not close it again
+            if (e.isTrusted && Date.now() - lastHover < 1000 && isOpen(item)) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+    });
+})();
+</script>
+
 @stack('body-scripts')
 
 </body>

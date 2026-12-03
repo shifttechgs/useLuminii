@@ -6893,3 +6893,78 @@ body .lp-page__visual-title { font-weight: 400; letter-spacing: -0.02em; }
 .lp-carry.is-tracing .lp-carry__piece.is-new:not(.is-lit) small,
 .lp-carry.is-tracing .lp-carry__piece.is-new:not(.is-lit) .lp-carry__piece-label,
 .lp-carry.is-tracing .lp-carry__piece.is-new:not(.is-lit) .lp-carry__piece-label em { color: rgba(255,255,255,.62); }
+
+/* ---------- Footer balance: Industries spans two tracks with a two-column list so every column
+   ends at about the same line; the social icons sit in the legal bar. ---------- */
+.lp-footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.3fr) minmax(0, 1.1fr); gap: 40px; }
+.lp-footer__col--wide .lp-footer__links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.lp-footer__end { display: flex; align-items: center; gap: 28px; }
+.lp-footer__end .lp-footer__social { width: 36px; height: 36px; font-size: 17px; border-color: rgba(255,255,255,.16); }
+@media (max-width: 900px) {
+    .lp-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+    .lp-footer__col--wide { grid-column: 1 / -1; order: 3; }
+    .lp-footer__col--wide .lp-footer__links { gap: 12px 24px; }
+    .lp-footer__end { width: 100%; justify-content: space-between; }
+}
+
+/* =====================================================================
+   ACCENT DISCIPLINE: yellow is a signal, not decoration.
+   Kept yellow: "New" dots, progress bars (platform chapters, execution-gap rail,
+   solutions steps), the calculator slider fill, the Recommended badge, and the
+   product screenshots' own UI. Everything else below goes neutral.
+   ===================================================================== */
+/* labels and numbering: quiet grey on light, soft white on navy */
+.lp .lp-section__label,
+.lp .lp-platform .lp-section__label { color: #5B6B80; }
+.lp .lp-section--dark .lp-section__label,
+.lp .lp-impact__intro .lp-section__label,
+.lp .lp-workflow__label,
+.lp .lp-sol-trail .lp-section__label,
+.lp .lp-carry__num,
+.lp .lp-sol-trail__stage span,
+.lp-footer .lp-footer__col-title,
+.lp-footer .lp-footer__reach-label { color: rgba(255,255,255,.58); }
+.lp .lp-gap__kicker,
+.lp .lp-gap__rail-step.is-active .lp-gap__rail-num,
+.lp .lp-platform__kicker,
+.lp .lp-every__num,
+.lp .lp-sol-fit__num,
+.lp .lp-sol-leak__list time,
+.lp .lp-questions__item[open] .lp-questions__number,
+.lp .lp-setup__steps li:hover .lp-setup__number,
+.lp .lp-cost__go { color: #5B6B80; }
+.lp .lp-voices__quote-mark { color: #C3CCD8; }
+
+/* icons: ink, not gold */
+.lp .lp-pf-screen__head h4 i,
+.lp .lp-pf-note i,
+.lp .lp-fh__tab.is-active i,
+.lp .lp-paths__benefits i,
+.lp .lp-setup__deliverable i,
+.lp .lp-rates__features li > i,
+.lp .lp-compare__table td i,
+.lp .lp-sol-swap__after i { color: var(--ink); }
+.lp .lp-rates__plan--business .lp-rates__features li > i { color: #fff; }
+.lp-hdr .lp-talk__row i { color: var(--ink); }
+
+/* compare table: the picked column is a neutral tint */
+.lp .lp-compare__table td.is-pick { background: var(--bg-tint); }
+
+/* open / hover indicators on light sections: navy */
+.lp .lp-questions__item::before,
+.lp .lp-setup__steps li::before,
+.lp .lp-cost__leader::after { background: var(--ink); }
+
+/* links and hovers: white or ink, never yellow text */
+.lp .lp-platform__footer a:hover { color: var(--ink); }
+.lp .lp-workflow__intro-side a:hover { border-color: #fff; color: #fff; }
+.lp-hdr .lp-mx-panel__link { color: var(--ink); }
+.lp-hdr .lp-mx-sol__kicker,
+.lp-hdr .lp-mx__row:hover .lp-mx__num,
+.lp-hdr .lp-mx__go { color: #5B6B80; }
+.lp-footer .lp-footer__phone:hover { color: #fff; opacity: .8; }
+.lp-footer .lp-footer__social:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.lp-footer .lp-footer__maker { color: #fff; text-decoration-color: rgba(255,255,255,.4) !important; }
+.lp-footer .lp-footer__maker:hover { color: #fff; text-decoration-color: #fff !important; }
+.lp-footer .lp-footer__link { background-image: linear-gradient(#fff, #fff); }
+.lp .lp-cta--business .lp-cta__trust-item i { color: var(--ink); }
