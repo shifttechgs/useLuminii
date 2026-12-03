@@ -203,7 +203,7 @@
                         <div class="qb-paper__pay-text">
                             <div class="qb-paper__label" data-pv="payLabel"></div>
                             <div class="qb-paper__pre" data-pv="pay.details"></div>
-                            <div class="qb-paper__pay-online" data-qb-pv-link-row hidden><span class="qb-paper__muted">Pay online:</span> <a class="qb-paper__pay-link" data-qb-pv-link target="_blank" rel="noopener noreferrer nofollow"></a></div>
+                            <div class="qb-paper__pay-online" data-qb-pv-link-row hidden><span class="qb-paper__muted">Pay online:</span> </div>
                             <div class="qb-paper__muted" data-pv="payRef"></div>
                         </div>
                         <figure class="qb-paper__qr" data-qb-pv-qr hidden>
@@ -918,7 +918,7 @@
     var pvPay = root.querySelector('[data-qb-pv-pay]');
     var pvPayAdd = root.querySelector('[data-qb-pv-pay-add]');
     var pvLinkRow = root.querySelector('[data-qb-pv-link-row]');
-    var pvLink = root.querySelector('[data-qb-pv-link]');
+    var pvLink = null;   // created only when there is a link (an <a> with no href isn't a real link)
     var pvQr = root.querySelector('[data-qb-pv-qr]');
     var pvQrSvg = root.querySelector('[data-qb-pv-qr-svg]');
     var qrFor = null;
@@ -975,6 +975,7 @@
         var linkInput = payFields.querySelector('[data-qb="pay.link"]');
         if (linkInput) linkInput.setAttribute('aria-invalid', bad ? 'true' : 'false');
 
+        if (!link && pvLink) { pvLink.remove(); pvLink = null; }
         var has = !!(link || details);
         pvPay.hidden = !has;
         pvPayAdd.hidden = has;
@@ -988,7 +989,17 @@
         pv('pay.details', details);
         pv('payRef', isInv && S.number ? 'Please use ' + S.number + ' as the reference.' : '');
         pvLinkRow.hidden = !link;
-        if (link) { pvLink.href = link; pvLink.textContent = shortUrl(link); } else { pvLink.removeAttribute('href'); pvLink.textContent = ''; }
+        if (link) {
+            if (!pvLink) {
+                pvLink = document.createElement('a');
+                pvLink.className = 'qb-paper__pay-link';
+                pvLink.setAttribute('data-qb-pv-link', '');
+                pvLink.target = '_blank';
+                pvLink.rel = 'noopener noreferrer nofollow';
+                pvLinkRow.appendChild(pvLink);
+            }
+            pvLink.href = link; pvLink.textContent = shortUrl(link);
+        } else if (pvLink) { pvLink.remove(); pvLink = null; }
         pvQr.hidden = !(link && drawQr(link));
     }
     // Opened by default once something is filled in, so people see what they entered
