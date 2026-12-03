@@ -13,7 +13,7 @@
     ] : [
         ['home',    'Home',    'ph-house',          url('/'),            request()->routeIs('home')],
         ['product', 'Product', 'ph-squares-four',   route('features'),   request()->routeIs('features', 'solutions.*', 'industries.*')],
-        ['cta',     'Start',   'ph-arrow-up-right', url('/') . '#booking', false],
+        ['cta',     'Get started', 'ph-arrow-up-right', url('/') . '#booking', false],
         ['pricing', 'Pricing', 'ph-tag',            route('pricing'),    request()->routeIs('pricing')],
     ];
 @endphp

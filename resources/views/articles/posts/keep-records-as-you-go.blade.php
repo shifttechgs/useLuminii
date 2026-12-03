@@ -13,7 +13,7 @@
 <p>Your records aren't only expenses. Every invoice you send and every payment you receive is part of the picture. When invoices, payments and expenses sit together, you can see what each month really earned.</p>
 
 <h2>Keep records for as long as you need to</h2>
-<p>SARS generally expects businesses to keep their records for five years from the date of submission of the return, and longer in some cases. Ask your accountant what applies to you. Records stored digitally are far easier to keep, and to find, than a box in the garage.</p>
+<p>How long you have to keep records depends on your business and what you submit, so ask your accountant what applies to you. Records stored digitally are far easier to keep, and to find, than a box in the garage.</p>
 
 <h2>Review once a month</h2>
 <p>Set aside half an hour at the end of each month. Check that every slip is captured, every invoice is sent, and nothing is waiting to be categorised. Twelve short reviews beat one long weekend.</p>

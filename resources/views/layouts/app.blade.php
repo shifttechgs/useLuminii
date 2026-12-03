@@ -56,13 +56,14 @@
             unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     </style>
 
-    {{-- Lean pages (home, personal) use no Bootstrap grid/components and no AOS: they load only
-         Bootstrap's 10 KB reboot (verified identical layout) instead of the full 232 KB file. --}}
-    @hasSection('lean_css')
-    <link rel="stylesheet" href="{{ asset('css/bootstrap-reboot.min.css') }}">
-    @else
+    {{-- Marketing pages use no Bootstrap grid/components and no AOS: they load only Bootstrap's
+         10 KB reboot (layout verified identical, element by element, on every page) instead of the
+         full 232 KB file. A page that needs the full file can opt in with @section('full_bootstrap', '1'). --}}
+    @hasSection('full_bootstrap')
     <link rel="stylesheet" href="{{ asset('useluminii/assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('useluminii/assets/css/aos.css') }}">
+    @else
+    <link rel="stylesheet" href="{{ asset('css/bootstrap-reboot.min.css') }}">
     @endif
     {{-- Icons: every page on this layout uses only the regular Phosphor weight. Load just that one
          stylesheet, without blocking (the old loader script pulled in all six weights). --}}
@@ -132,9 +133,9 @@
 
 @include('components.mobile-tabbar')
 
-@unless(View::hasSection('lean_css'))
+@if(View::hasSection('full_bootstrap'))
 <script src="{{ asset('useluminii/assets/js/aos.js') }}" defer></script>
-@endunless
+@endif
 
 {{-- Toasts: a tiny native notice (replaces toastr + jQuery, ~33 KB of JS). Styles in lp.css (.lp-toast). --}}
 <div class="lp-toasts" id="lp-toasts" aria-live="polite" aria-atomic="false"></div>
