@@ -1,21 +1,21 @@
 @php
-    // Two plans. Business includes 3 users so it always starts above Starter
-    // (previously Growth at R299/user undercut Starter for teams of 1-3).
+    // Two plans. Core (priced to match Jobber's Core, in rand) is the full job flow for one
+    // person; Business adds the team (3 users), pipeline, expenses, reports and recurring invoices.
     // Annual = 10 months paid upfront (2 months free), shown as the monthly equivalent.
     // The page opens on annual. No setup fee on any plan: every plan includes a free
-    // setup call after sign-up. Starter includes an embeddable lead form, not a website;
+    // setup call after sign-up. Plans include an embeddable lead form, not a website;
     // custom websites are a ShiftTech project.
     $businessPlans = [
         [
-            'key' => 'starter', 'name' => 'Starter', 'for' => 'A digital front door',
-            'description' => 'For solo operators who need to capture enquiries, reply fast and keep track of clients.',
-            'monthly' => 999, 'annual' => 833,
-            'unit_monthly' => '/ month, flat', 'unit_annual' => '/ month, billed R9,990 yearly',
+            'key' => 'core', 'name' => 'Core', 'for' => 'The essentials, for one person',
+            'description' => 'For solo operators who want to win the work, do the job and get paid, all from one place.',
+            'monthly' => 799, 'annual' => 666,
+            'unit_monthly' => '/ month, 1 user', 'unit_annual' => '/ month, 1 user, billed R7,990 yearly',
             'extra_monthly' => null, 'extra_annual' => null,
             'monthly_setup' => 'No setup fee. Free setup call included.', 'annual_setup' => 'No setup fee. Free setup call included.',
             'recommended' => false,
             'features_label' => "What's included",
-            'features' => ['Lead capture form for your website', 'Shareable form link and QR code', 'Basic CRM', 'Unlimited leads and clients', 'WhatsApp connected'],
+            'features' => ['Lead capture form, link and QR code', 'Client records and history', 'Quotes your clients accept online', 'Job scheduling and calendar', 'Invoicing and online card payments', 'Client hub for your clients', 'WhatsApp connected'],
         ],
         [
             'key' => 'business', 'name' => 'Business', 'for' => 'The full operating flow',
@@ -26,8 +26,8 @@
             'monthly_setup' => 'No setup fee. Free setup call included.', 'annual_setup' => 'No setup fee. Free setup call included.',
             'recommended' => true,
             // lists only what Business adds, so the upgrade reads at a glance
-            'features_label' => 'Starter, plus:',
-            'features' => ['Full CRM and deal pipeline', 'Quote and proposal builder', 'Job scheduling', 'Invoicing and expenses', 'Unlimited quotes, jobs and invoices', 'Business reports', 'Priority onboarding and support'],
+            'features_label' => 'Core, plus:',
+            'features' => ['3 users and team management', 'Sales pipeline board', 'Expense tracking with slips', 'Business reports and CSV exports', 'Recurring invoices', 'Priority onboarding and support'],
         ],
     ];
     $rand = fn (int $n) => number_format($n);
@@ -48,8 +48,8 @@
                     <button type="button" aria-pressed="false" data-rate-billing="monthly">Monthly</button>
                 </div>
                 <p class="lp-rates__billing-note" data-rate-note aria-live="polite"
-                   data-annual="Annual saves <strong>R3,598</strong> a year on Business, <strong>R1,998</strong> on Starter."
-                   data-monthly="Monthly billing, cancel with 30 days notice. Switch to annual for 2 months free.">Annual saves <strong>R3,598</strong> a year on Business, <strong>R1,998</strong> on Starter.</p>
+                   data-annual="Annual saves <strong>R3,598</strong> a year on Business, <strong>R1,598</strong> on Core."
+                   data-monthly="Monthly billing, cancel with 30 days notice. Switch to annual for 2 months free.">Annual saves <strong>R3,598</strong> a year on Business, <strong>R1,598</strong> on Core.</p>
             </div>
         </header>
 

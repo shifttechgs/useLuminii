@@ -18,6 +18,7 @@ class Industries
         return [
             'home-services' => [
                 'name'   => 'Home services & trades',
+                'icon'   => 'ph-wrench',
                 'short'  => 'Plumbers, electricians, builders, handymen',
                 'line1'  => 'Spend the day on the tools,',
                 'accent' => 'not on the admin',
@@ -38,6 +39,7 @@ class Industries
             ],
             'solar-installers' => [
                 'name'   => 'Solar installers',
+                'icon'   => 'ph-solar-panel',
                 'short'  => 'Residential and commercial installs',
                 'line1'  => 'Long sales cycles,',
                 'accent' => 'no lost leads',
@@ -58,6 +60,7 @@ class Industries
             ],
             'salons-spas' => [
                 'name'   => 'Salons & spas',
+                'icon'   => 'ph-scissors',
                 'short'  => 'Hair, beauty, nails and spa',
                 'line1'  => 'Keep your chair full',
                 'accent' => 'and your books straight',
@@ -78,6 +81,7 @@ class Industries
             ],
             'estate-agents' => [
                 'name'   => 'Estate agents',
+                'icon'   => 'ph-house-line',
                 'short'  => 'Sales and rentals',
                 'line1'  => 'Every buyer and seller,',
                 'accent' => 'followed up',
@@ -98,6 +102,7 @@ class Industries
             ],
             'fitness-studios' => [
                 'name'   => 'Fitness & studios',
+                'icon'   => 'ph-barbell',
                 'short'  => 'Gyms, trainers, yoga and pilates',
                 'line1'  => 'More members,',
                 'accent' => 'less chasing',
@@ -118,6 +123,7 @@ class Industries
             ],
             'dentists-clinics' => [
                 'name'   => 'Dentists & clinics',
+                'icon'   => 'ph-tooth',
                 'short'  => 'Dental, physio and private practices',
                 'line1'  => 'New patient enquiries,',
                 'accent' => 'never missed',
@@ -138,6 +144,7 @@ class Industries
             ],
             'med-spas' => [
                 'name'   => 'Med spas',
+                'icon'   => 'ph-sparkle',
                 'short'  => 'Aesthetics and skin clinics',
                 'line1'  => 'Turn consultations',
                 'accent' => 'into treatment plans',
@@ -158,6 +165,7 @@ class Industries
             ],
             'chiropractors' => [
                 'name'   => 'Chiropractors',
+                'icon'   => 'ph-heartbeat',
                 'short'  => 'Chiro and wellness practices',
                 'line1'  => 'Fill your diary',
                 'accent' => 'from every enquiry',
@@ -178,6 +186,7 @@ class Industries
             ],
             'auto-dealers' => [
                 'name'   => 'Auto dealers',
+                'icon'   => 'ph-car',
                 'short'  => 'Dealerships and used car lots',
                 'line1'  => 'Every car enquiry,',
                 'accent' => 'followed up fast',

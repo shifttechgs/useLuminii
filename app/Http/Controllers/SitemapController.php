@@ -32,6 +32,10 @@ class SitemapController extends Controller
         foreach (array_keys(\App\Support\Industries::all()) as $slug) {
             $pages[] = ['path' => '/industries/' . $slug, 'views' => ['industries/show'], 'changefreq' => 'monthly', 'priority' => '0.7'];
         }
+        $pages[] = ['path' => '/articles', 'views' => ['articles/index'], 'changefreq' => 'weekly', 'priority' => '0.6'];
+        foreach (array_keys(\App\Support\Articles::all()) as $slug) {
+            $pages[] = ['path' => '/articles/' . $slug, 'views' => ['articles/show', 'articles/posts/' . $slug], 'changefreq' => 'monthly', 'priority' => '0.6'];
+        }
         $xml = '<?xml version="1.0" encoding="UTF-8"?>';
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 

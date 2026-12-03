@@ -9,7 +9,7 @@
         ['q' => 'How long does setup take?', 'a' => 'Most of it happens on your free setup call. WhatsApp Business verification is done by Meta and can take a few days once your documents are in; your lead form and CRM work in the meantime.'],
         ['q' => 'Can I bring my existing client data?', 'a' => 'Yes. Send us your spreadsheet or an export from your current system, and we bring your clients across as part of your setup.'],
         ['q' => 'Does my team need technical experience?', 'a' => 'No. We set it up with you on the setup call and show your team how it works in plain language, using the jobs and tasks they handle every day.'],
-        ['q' => 'Which plan should I choose?', 'a' => 'Starter covers a lead capture form for your website, WhatsApp and a basic CRM for a solo operator. Business adds the full flow across quotes, jobs, invoices and reports, with 3 users included. Need custom workflows? We scope those with you on a call.'],
+        ['q' => 'Which plan should I choose?', 'a' => 'Core gives one person the whole job flow: your lead form, client records, quotes clients accept online, scheduling, and invoices paid by card. Business adds your team, with 3 users included, plus the pipeline, expenses, reports and recurring invoices. Need custom workflows? We scope those with you on a call.'],
         ['q' => 'Is there a setup fee?', 'a' => 'No, on any plan. Every plan includes a free setup call. Choose monthly or annual billing; annual gives you 2 months free. Custom workflows are quoted for their requirements. Full plan details are on the Pricing page.'],
     ];
 
@@ -78,12 +78,12 @@
         'offers' => [
             [
                 '@type' => 'Offer',
-                'name' => 'Starter',
+                'name' => 'Core',
                 'url' => route('pricing'),
-                'price' => '999',
+                'price' => '799',
                 'priceCurrency' => 'ZAR',
-                'priceSpecification' => $monthly('999', 'per month, flat'),
-                'description' => 'For solo operators: lead capture form with a shareable link, basic CRM and WhatsApp connection. No setup fee, free setup call.',
+                'priceSpecification' => $monthly('799', 'per month, 1 user'),
+                'description' => 'For solo operators: lead capture form, client records, quotes accepted online, job scheduling, invoicing with online card payments and the client hub. 1 user. No setup fee, free setup call.',
             ],
             [
                 '@type' => 'Offer',
@@ -92,7 +92,7 @@
                 'price' => '1799',
                 'priceCurrency' => 'ZAR',
                 'priceSpecification' => $monthly('1799', 'per month, 3 users included; R299 per extra user'),
-                'description' => 'Everything in Starter plus full CRM, pipeline, quoting, job scheduling, invoicing, expenses and reports. 3 users included, R299 per extra user per month.',
+                'description' => 'Everything in Core plus 3 users and team management, sales pipeline, expense tracking, business reports and recurring invoices. R299 per extra user per month. No setup fee, free setup call.',
             ],
         ],
         'provider' => $orgRef,

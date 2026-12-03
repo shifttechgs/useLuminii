@@ -6,17 +6,17 @@
         ['q' => 'Is there a setup fee?', 'a' => 'No. Neither plan has a setup fee, monthly or annual. Every plan includes a free setup call: we get your lead form live on your website, connect WhatsApp and bring in your client list with you.'],
         ['q' => 'What counts as a user on the Business plan?', 'a' => 'A user is anyone who logs into the system to manage jobs, quotes, clients, or operations. Business includes 3 users; each extra user is R299 per month (R249 on annual billing). Client portal access does not count as a paid user seat.'],
         ['q' => 'Do I need a website?', 'a' => 'No. You get a lead capture form to add to your existing website, plus a hosted form link and QR code you can share on WhatsApp, Google or social media. If you want a new website, ShiftTech, our design studio, builds custom sites, quoted per project, and your form plugs straight in.'],
-        ['q' => 'Can I start on Starter and upgrade later?', 'a' => 'Yes. Many businesses start on Starter, then upgrade to Business once they are ready to connect the full operating flow.'],
-        ['q' => 'How does annual billing work?', 'a' => 'You pay for 10 months upfront and get 12, so 2 months are free: R9,990 a year for Starter, R17,990 for Business. Monthly plans have no lock-in and cancel with 30 days notice.'],
+        ['q' => 'Can I start on Core and upgrade later?', 'a' => 'Yes. Start on Core on your own, then move to Business when you add people to the team or want the pipeline, expenses and reports. Your clients, quotes, jobs and invoices come with you.'],
+        ['q' => 'How does annual billing work?', 'a' => 'You pay for 10 months upfront and get 12, so 2 months are free: R7,990 a year for Core, R17,990 for Business. Monthly plans have no lock-in and cancel with 30 days notice.'],
         ['q' => 'What if I need custom workflows?', 'a' => 'For custom workflows and integrations, or for multiple teams, locations or high job volumes, we start with a call to scope what you need, then send you a written proposal.'],
     ];
 @endphp
 
 @section('title', 'Pricing - useLuminii for Service Businesses in South Africa')
-@section('description', 'Simple, transparent pricing for service businesses. Starter R999/month flat, or Business from R1,799/month with 3 users. No setup fees. Annual billing saves 2 months.')
+@section('description', 'Simple, transparent pricing for service businesses. Core R799/month for one person, or Business from R1,799/month with 3 users. No setup fees. Annual billing saves 2 months.')
 @section('keywords', 'CRM pricing South Africa, service business software cost, job management software pricing, useLuminii pricing, CRM for contractors price')
 @section('og_title', 'useLuminii Pricing - Transparent Plans for Service Businesses')
-@section('og_description', 'Starter R999/mo flat, or Business from R1,799/mo with 3 users included. One operating system for service businesses.')
+@section('og_description', 'Core R799/mo for one person, or Business from R1,799/mo with 3 users included. One operating system for service businesses.')
 
 @push('head-scripts')
 @php
@@ -35,12 +35,12 @@
             'operatingSystem' => 'Web',
             'provider' => ['@id' => url('/') . '#organization'],
             'offers' => [
-                ['@type' => 'Offer', 'name' => 'Starter', 'price' => '999', 'priceCurrency' => 'ZAR',
-                 'priceSpecification' => $monthly('999', 'per month, flat'),
-                 'description' => 'For solo operators: lead capture form with a shareable link, basic CRM and WhatsApp connection. No setup fee, free setup call. Annual billing R833/month.'],
+                ['@type' => 'Offer', 'name' => 'Core', 'price' => '799', 'priceCurrency' => 'ZAR',
+                 'priceSpecification' => $monthly('799', 'per month, 1 user'),
+                 'description' => 'For solo operators: lead capture form, client records, quotes accepted online, job scheduling, invoicing with online card payments and the client hub. 1 user. No setup fee, free setup call. Annual billing R666/month.'],
                 ['@type' => 'Offer', 'name' => 'Business', 'price' => '1799', 'priceCurrency' => 'ZAR',
                  'priceSpecification' => $monthly('1799', 'per month, 3 users included; R299 per extra user'),
-                 'description' => 'Everything in Starter plus full CRM, pipeline, quoting, job scheduling, invoicing, expenses and reports. 3 users included, R299 per extra user. No setup fee, free setup call. Annual billing R1,499/month.'],
+                 'description' => 'Everything in Core plus 3 users and team management, sales pipeline, expense tracking, business reports and recurring invoices. R299 per extra user per month. No setup fee, free setup call. Annual billing R1,499/month.'],
             ],
         ],
     ];
@@ -74,19 +74,24 @@
                 ['Shareable form link and QR code', true, true],
                 ['New custom website', 'Via ShiftTech', 'Via ShiftTech'],
                 ['WhatsApp connected', true, true],
-                ['Client records', 'Basic CRM', 'Full CRM and deal pipeline'],
+                ['Client records and history', true, true],
+                ['Sales pipeline board', false, true],
                 ['Leads and clients', 'Unlimited', 'Unlimited'],
             ],
             'Quote' => [
-                ['Quote and proposal builder', false, true],
+                ['Quotes from your services list', true, true],
+                ['Clients accept quotes online', true, true],
             ],
             'Job' => [
-                ['Job scheduling', false, true],
-                ['Team users', 'Solo operator', '3 included, more per seat'],
+                ['Job scheduling and calendar', true, true],
+                ['Team users', 'Just you', '3 included, more per seat'],
             ],
             'Invoice' => [
-                ['Invoicing and expenses', false, true],
-                ['Quotes, jobs and invoices', false, 'Unlimited'],
+                ['Invoicing and online card payments', true, true],
+                ['Client hub for your clients', true, true],
+                ['Recurring invoices', false, true],
+                ['Expense tracking with slips', false, true],
+                ['Quotes, jobs and invoices', 'Unlimited', 'Unlimited'],
             ],
             'Reports' => [
                 ['Business reports', false, true],
@@ -116,22 +121,22 @@
                 <h2 id="compare-heading">From the first enquiry<br><em>to the paid invoice.</em></h2>
             </header>
             <table class="lp-compare__table">
-                <caption class="sr-only">Starter and Business plans compared, stage by stage</caption>
+                <caption class="sr-only">Core and Business plans compared, stage by stage</caption>
                 <colgroup><col><col><col></colgroup>
                 <thead>
                     <tr>
                         <td></td>
-                        <th scope="col"><span>Starter</span><a href="{{ url('/') }}?plan=starter#booking">Get started</a></th>
+                        <th scope="col"><span>Core</span><a href="{{ url('/') }}?plan=core#booking">Get started</a></th>
                         <th scope="col" class="is-pick"><span>Business</span><a href="{{ url('/') }}?plan=business#booking">Get started</a></th>
                     </tr>
                 </thead>
                 @foreach($compare as $group => $rows)
                 <tbody>
                     <tr class="lp-compare__group"><th scope="rowgroup" colspan="3">{{ $group }}</th></tr>
-                    @foreach($rows as [$label, $starter, $business])
+                    @foreach($rows as [$label, $core, $business])
                     <tr>
                         <th scope="row">{{ $label }}</th>
-                        @foreach([$starter, $business] as $i => $cell)
+                        @foreach([$core, $business] as $i => $cell)
                         <td class="{{ $i === 1 ? 'is-pick' : '' }}">
                             @if($cell === true)<i class="ph ph-check" aria-hidden="true"></i><span class="sr-only">Included</span>
                             @elseif($cell === false)<span class="lp-compare__no" aria-hidden="true"></span><span class="sr-only">Not included</span>

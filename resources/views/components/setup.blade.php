@@ -12,7 +12,7 @@
                 <span class="lp-setup__number" aria-hidden="true">01</span>
                 <div>
                     <h3>Choose your plan.</h3>
-                    <p>Starter to capture and answer every enquiry, or Business for the full flow from enquiry to paid invoice. No setup fee on either.</p>
+                    <p>Core if it's just you, or Business when your team works together. Both run the full flow from enquiry to paid invoice. No setup fee on either.</p>
                     <span class="lp-setup__deliverable"><i class="ph ph-check-circle" aria-hidden="true"></i>The right plan, with no setup fee</span>
                 </div>
             </li>

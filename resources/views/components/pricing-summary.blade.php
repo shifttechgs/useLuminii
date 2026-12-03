@@ -1,8 +1,8 @@
 @php
     // Plan lines are taken from the FAQ answer "Which plan should I choose?"
     $plans = [
-        ['name' => 'Starter', 'line' => 'Lead capture form, WhatsApp and basic CRM.',              'from' => '', 'price' => 'R999', 'unit' => '/month, flat'],
-        ['name' => 'Business', 'line' => 'Adds quotes, jobs, invoices and reports.', 'from' => 'from', 'price' => 'R1,799', 'unit' => '/month, 3 users'],
+        ['name' => 'Core', 'line' => 'Leads, quotes, jobs and invoices for one person.',           'from' => '', 'price' => 'R799', 'unit' => '/month, 1 user'],
+        ['name' => 'Business', 'line' => 'Adds your team, pipeline, expenses and reports.', 'from' => 'from', 'price' => 'R1,799', 'unit' => '/month, 3 users'],
     ];
 @endphp
 
