@@ -6968,3 +6968,11 @@ body .lp-page__visual-title { font-weight: 400; letter-spacing: -0.02em; }
 .lp-footer .lp-footer__maker:hover { color: #fff; text-decoration-color: #fff !important; }
 .lp-footer .lp-footer__link { background-image: linear-gradient(#fff, #fff); }
 .lp .lp-cta--business .lp-cta__trust-item i { color: var(--ink); }
+
+/* Personal tool: same accent discipline. The "make it an invoice" nudge is a neutral pill
+   with one gold dot (like the "New" markers); icons go ink. Focus rings unchanged. */
+.qb .qb__convert { border-color: transparent; background: var(--bg-tint, #F2F6F5); color: var(--ink); }
+.qb .qb__convert:hover { border-color: transparent; background: #E4EBE9; }
+.qb .qb__convert .ph-check-circle { display: none; }
+.qb .qb__convert::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.qb .qb-pay__toggle > .ph-hand-coins { color: var(--ink); }
